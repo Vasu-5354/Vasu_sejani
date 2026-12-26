@@ -1,64 +1,71 @@
-r pp<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Vasu Sejani | Full-Stack & Cross-Platform Developer</title>
+  <title>Vasu Sejani | Full-Stack &amp; Cross-Platform Developer</title>
 
-  <meta name="description"
-    content="Vasu Sejani — Full-stack and cross-platform developer building web, Android, and iOS products including VMT Templates and Khedut Mitra at Invention Hill.">
-  <meta property="og:title" content="Vasu Sejani | Full-Stack & Cross-Platform Developer">
-  <meta property="og:description"
-    content="Portfolio showcasing VMT Templates, Khedut Mitra, and full-stack business systems.">
+  <meta
+    name="description"
+    content="Vasu Sejani — Full-stack and cross-platform developer building web, Android, and iOS products including VMT Templates, Khedut Mitra, POS, payroll, and booking systems."
+  >
+  <meta property="og:title" content="Vasu Sejani | Full-Stack &amp; Cross-Platform Developer">
+  <meta
+    property="og:description"
+    content="Portfolio featuring VMT Templates, Khedut Mitra, and full-stack business web systems."
+  >
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#08090c">
+  <meta name="theme-color" content="#06070a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
+    rel="stylesheet"
+  >
 
   <style>
     /* =========================================================
        DESIGN TOKENS
     ========================================================= */
     :root {
-      --bg: #07080c;
-      --bg-elevated: #0e1017;
+      --bg: #06070a;
+      --bg-card: #0d0f16;
+      --bg-modal: #0c0e15;
       --surface: rgba(255, 255, 255, 0.032);
-      --surface-strong: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.06);
       --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(165, 180, 252, 0.34);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-accent: rgba(165, 180, 252, 0.38);
 
-      --text: #f5f7fa;
-      --text-muted: #98a0b0;
-      --text-soft: #6e7687;
+      --text: #f4f6fb;
+      --text-muted: #98a1b3;
+      --text-soft: #6c7588;
 
       --accent: #818cf8;
       --accent-soft: #a5b4fc;
       --accent-2: #c084fc;
+      --vmt-1: #7c3aed;
+      --vmt-2: #ec4899;
+      --km-1: #059669;
+      --km-2: #10b981;
       --success: #34d399;
       --warning: #fbbf24;
 
       --radius-sm: 10px;
       --radius-md: 16px;
-      --radius-lg: 24px;
-      --radius-xl: 30px;
-
-      --container: 1160px;
-      --shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.55);
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --container: 1180px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-lg: 0 32px 96px rgba(0, 0, 0, 0.62);
     }
 
     /* =========================================================
-       RESET & BASE
+       RESET & AMBIENT CANVAS
     ========================================================= */
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -67,46 +74,38 @@ r pp<!DOCTYPE html>
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 84px;
+      overflow-x: clip;
     }
 
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
       line-height: 1.6;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    ::selection { background: var(--accent-soft); color: #06070a; }
+
+    /* Scroll progress hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 1200;
+      background: linear-gradient(90deg, #6366f1, #c084fc, #34d399);
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.7);
+      pointer-events: none;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    button {
-      font-family: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent-soft);
-      outline-offset: 3px;
-    }
-
-    ::selection {
-      background: var(--accent-soft);
-      color: #08090c;
-    }
-
-    /* Ambient background */
+    /* Ambient gradients & subtle grid */
     body::before {
       content: "";
       position: fixed;
@@ -114,10 +113,10 @@ r pp<!DOCTYPE html>
       pointer-events: none;
       z-index: -2;
       background:
-        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.20), transparent 34%),
-        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.14), transparent 30%),
-        radial-gradient(circle at 50% 62%, rgba(16, 185, 129, 0.08), transparent 32%),
-        radial-gradient(circle at 75% 92%, rgba(14, 165, 233, 0.11), transparent 34%);
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.22), transparent 34%),
+        radial-gradient(circle at 88% 16%, rgba(192, 132, 252, 0.14), transparent 30%),
+        radial-gradient(circle at 50% 54%, rgba(16, 185, 129, 0.08), transparent 34%),
+        radial-gradient(circle at 78% 92%, rgba(56, 189, 248, 0.11), transparent 32%);
     }
 
     body::after {
@@ -127,8 +126,8 @@ r pp<!DOCTYPE html>
       pointer-events: none;
       z-index: -1;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
       background-size: 64px 64px;
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 88%);
     }
@@ -139,7 +138,7 @@ r pp<!DOCTYPE html>
     }
 
     section {
-      padding: 108px 0;
+      padding: 100px 0;
       position: relative;
     }
 
@@ -151,34 +150,34 @@ r pp<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-label::before {
       content: "";
-      width: 26px;
+      width: 24px;
       height: 1.5px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
     }
 
     .section-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-size: clamp(2.05rem, 4.4vw, 3.45rem);
       line-height: 1.06;
       letter-spacing: -0.04em;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .section-description {
-      max-width: 620px;
+      max-width: 610px;
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.72;
     }
 
@@ -187,14 +186,50 @@ r pp<!DOCTYPE html>
       justify-content: space-between;
       align-items: flex-end;
       gap: 28px;
-      margin-bottom: 48px;
+      margin-bottom: 36px;
+    }
+
+    .hero > *,
+    .featured-card > *,
+    .about-grid > *,
+    .section-head > *,
+    .projects-grid > * {
+      min-width: 0;
+    }
+
+    /* Cursor spotlight effect */
+    .spotlight {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(165, 180, 252, 0.11),
+        transparent 55%
+      );
+      z-index: 0;
+    }
+
+    @media (hover: hover) {
+      .spotlight:hover::after {
+        opacity: 1;
+      }
     }
 
     /* Scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
 
     .reveal.in-view {
@@ -203,22 +238,9 @@ r pp<!DOCTYPE html>
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
     /* =========================================================
@@ -229,119 +251,85 @@ r pp<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 18px;
+      padding: 11px 17px;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       line-height: 1;
       white-space: nowrap;
-      transition: transform 0.25s var(--ease), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s var(--ease), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
-      background: #ffffff;
-      color: #07080c;
-      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.12);
+      background: #fff;
+      color: #06070a;
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14);
     }
-
     .btn-primary:hover {
-      background: #eaedf5;
-      box-shadow: 0 14px 32px rgba(255, 255, 255, 0.18);
+      background: #e9ecf5;
+      box-shadow: 0 14px 34px rgba(255, 255, 255, 0.2);
     }
 
     .btn-secondary {
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       color: var(--text);
     }
-
     .btn-secondary:hover {
       border-color: rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .btn-vmt {
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      background: linear-gradient(135deg, var(--vmt-1), var(--vmt-2));
       color: #fff;
-      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.3);
     }
-
-    .btn-vmt:hover {
-      box-shadow: 0 16px 36px rgba(236, 72, 153, 0.34);
-    }
+    .btn-vmt:hover { box-shadow: 0 16px 36px rgba(236, 72, 153, 0.38); }
 
     .btn-khedut {
-      background: linear-gradient(135deg, #059669, #10b981);
+      background: linear-gradient(135deg, var(--km-1), var(--km-2));
       color: #fff;
-      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.26);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.28);
     }
+    .btn-khedut:hover { box-shadow: 0 16px 36px rgba(16, 185, 129, 0.38); }
 
-    .btn-khedut:hover {
-      box-shadow: 0 16px 36px rgba(16, 185, 129, 0.34);
-    }
-
-    .btn-sm {
-      padding: 10px 14px;
-      font-size: 0.82rem;
-    }
+    .btn-sm { padding: 9px 13px; font-size: 0.8rem; }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04);
-      color: #d7dbe6;
+      color: #dbe0eb;
     }
 
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .badge-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
+    .badge-live { border-color: rgba(52, 211, 153, 0.32); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
+    .badge-live .badge-dot { background: var(--success); box-shadow: 0 0 9px var(--success); }
+    .badge-review { border-color: rgba(251, 191, 36, 0.32); background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
+    .badge-review .badge-dot { background: var(--warning); box-shadow: 0 0 9px var(--warning); }
+    .badge-org { border-color: rgba(129, 140, 248, 0.3); background: rgba(99, 102, 241, 0.13); color: #c7d2fe; }
+    .badge-web { border-color: rgba(56, 189, 248, 0.28); background: rgba(14, 165, 233, 0.11); color: #7dd3fc; }
 
-    .badge-live {
-      border-color: rgba(52, 211, 153, 0.30);
-      background: rgba(16, 185, 129, 0.12);
-      color: #6ee7b7;
-    }
-
-    .badge-live .badge-dot {
-      background: var(--success);
-      box-shadow: 0 0 10px var(--success);
-    }
-
-    .badge-review {
-      border-color: rgba(251, 191, 36, 0.30);
-      background: rgba(245, 158, 11, 0.11);
-      color: #fcd34d;
-    }
-
-    .badge-review .badge-dot {
-      background: var(--warning);
-      box-shadow: 0 0 10px var(--warning);
-    }
-
-    .badge-org {
-      border-color: rgba(129, 140, 248, 0.28);
-      background: rgba(99, 102, 241, 0.12);
-      color: #c7d2fe;
+    .tech-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tech-pill {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.036);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #d2d8e5;
     }
 
     /* =========================================================
@@ -354,13 +342,13 @@ r pp<!DOCTYPE html>
       right: 0;
       z-index: 1000;
       padding: 16px 0;
-      transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
       border-bottom: 1px solid transparent;
+      transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
     }
 
     .navbar.scrolled {
-      padding: 12px 0;
-      background: rgba(7, 8, 12, 0.80);
+      padding: 11px 0;
+      background: rgba(6, 7, 10, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom-color: rgba(255, 255, 255, 0.08);
@@ -370,7 +358,7 @@ r pp<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
     .nav-brand {
@@ -379,7 +367,7 @@ r pp<!DOCTYPE html>
       gap: 10px;
       font-family: "Space Grotesk", sans-serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: -0.03em;
     }
 
@@ -389,17 +377,17 @@ r pp<!DOCTYPE html>
       border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: #fff;
       background: linear-gradient(135deg, #6366f1, #a855f7);
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.36);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       padding: 5px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -422,75 +410,55 @@ r pp<!DOCTYPE html>
       background: rgba(255, 255, 255, 0.09);
     }
 
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .nav-toggle {
       display: none;
       width: 40px;
       height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       align-items: center;
       justify-content: center;
     }
+    .nav-toggle svg { width: 20px; height: 20px; }
 
-    .nav-toggle svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    /* Mobile drawer */
     .mobile-menu {
       position: fixed;
-      inset: 68px 16px auto 16px;
+      inset: 68px 14px auto 14px;
       z-index: 999;
-      padding: 16px;
+      padding: 14px;
       border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(12, 14, 21, 0.96);
-      backdrop-filter: blur(20px);
+      background: rgba(11, 13, 19, 0.96);
+      backdrop-filter: blur(22px);
       box-shadow: var(--shadow-lg);
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
-
-    .mobile-menu.open {
-      display: flex;
-    }
-
+    .mobile-menu.open { display: flex; }
     .mobile-menu a {
       padding: 12px 14px;
       border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 500;
-      color: #d6dae5;
-      transition: background 0.2s ease;
+      color: #d8dceb;
     }
-
-    .mobile-menu a:hover {
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
-    }
+    .mobile-menu a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 
     /* =========================================================
        HERO
     ========================================================= */
     #home {
       min-height: min(100vh, 920px);
-      padding: 132px 0 88px;
+      padding: 126px 0 78px;
       display: flex;
       align-items: center;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 1.22fr 0.78fr;
+      grid-template-columns: 1.24fr 0.76fr;
       align-items: center;
       gap: 64px;
     }
@@ -499,15 +467,15 @@ r pp<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.04);
       backdrop-filter: blur(12px);
-      color: #cbd2e0;
-      font-size: 0.8rem;
+      color: #ced5e3;
+      font-size: 0.79rem;
       font-weight: 500;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .hero-eyebrow .pulse {
@@ -515,59 +483,85 @@ r pp<!DOCTYPE html>
       height: 8px;
       border-radius: 50%;
       background: var(--success);
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
       animation: pulse 2.2s infinite;
     }
 
     @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
-      }
-
-      70% {
-        box-shadow: 0 0 0 9px rgba(52, 211, 153, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
-      }
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
     }
 
     .hero h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(3.1rem, 7.2vw, 5.9rem);
+      font-size: clamp(3rem, 7vw, 5.75rem);
       line-height: 0.95;
       letter-spacing: -0.055em;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .gradient-text {
-      background: linear-gradient(105deg, #ffffff 10%, #a5b4fc 48%, #c084fc 85%);
+      background: linear-gradient(105deg, #ffffff 10%, #a5b4fc 48%, #c084fc 86%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .hero-text {
-      max-width: 580px;
+      max-width: 575px;
       color: var(--text-muted);
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       line-height: 1.78;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 42px;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .hero-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+
+    .hero-quick-label {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #d6dceb;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .quick-pill:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(165, 180, 252, 0.4);
+      color: #fff;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, max-content));
-      gap: 32px;
-      padding-top: 26px;
+      gap: 34px;
+      padding-top: 24px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -579,13 +573,9 @@ r pp<!DOCTYPE html>
       color: #fff;
     }
 
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      margin-top: 2px;
-    }
+    .stat-label { font-size: 0.76rem; color: var(--text-soft); margin-top: 2px; }
 
-    /* Hero profile card */
+    /* Profile card */
     .hero-visual {
       display: flex;
       justify-content: center;
@@ -593,10 +583,10 @@ r pp<!DOCTYPE html>
     }
 
     .profile-card {
-      width: 336px;
-      padding: 28px;
+      width: 332px;
+      padding: 24px;
       border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 30px;
+      border-radius: 28px;
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
       backdrop-filter: blur(22px);
       box-shadow: var(--shadow-lg);
@@ -607,7 +597,7 @@ r pp<!DOCTYPE html>
 
     .profile-card:hover {
       transform: rotate(0deg) translateY(-6px);
-      border-color: rgba(165, 180, 252, 0.35);
+      border-color: rgba(165, 180, 252, 0.36);
     }
 
     .profile-card::before {
@@ -615,9 +605,8 @@ r pp<!DOCTYPE html>
       position: absolute;
       inset: -1px;
       border-radius: inherit;
-      background: radial-gradient(circle at 50% 0%, rgba(129, 140, 248, 0.32), transparent 60%);
+      background: radial-gradient(circle at 50% 0%, rgba(129, 140, 248, 0.34), transparent 60%);
       pointer-events: none;
-      z-index: 0;
     }
 
     .profile-img-wrap {
@@ -625,10 +614,10 @@ r pp<!DOCTYPE html>
       z-index: 1;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 16px;
       background: #141722;
     }
 
@@ -645,29 +634,21 @@ r pp<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .profile-name {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .profile-role {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
+    .profile-name { font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; font-weight: 700; }
+    .profile-role { font-size: 0.77rem; color: var(--text-muted); }
 
     .profile-pill {
       padding: 6px 10px;
       border-radius: 8px;
       background: rgba(99, 102, 241, 0.16);
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      border: 1px solid rgba(129, 140, 248, 0.32);
       color: #c7d2fe;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      white-space: nowrap;
+      letter-spacing: 0.04em;
     }
 
     .floating-tag {
@@ -676,90 +657,127 @@ r pp<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(13, 15, 22, 0.90);
+      background: rgba(12, 14, 21, 0.92);
       backdrop-filter: blur(16px);
-      color: #e4e7ef;
-      font-size: 0.76rem;
+      color: #e6e9f2;
+      font-size: 0.74rem;
       font-weight: 600;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
     }
 
-    .tag-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .tag-one {
-      top: 22px;
-      left: -42px;
-    }
-
-    .tag-two {
-      bottom: 86px;
-      right: -38px;
-    }
+    .tag-dot { width: 7.5px; height: 7.5px; border-radius: 50%; }
+    .tag-one { top: 22px; left: -40px; }
+    .tag-two { bottom: 82px; right: -36px; }
 
     /* =========================================================
-       FEATURED APPS (VMT & KHEDUT MITRA)
+       PROJECTS SECTION + FILTER BAR
+    ========================================================= */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .filter-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+
+    .filter-btn.active {
+      color: #06070a;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.14);
+    }
+
+    .filter-count {
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+    .filter-btn.active .filter-count { background: rgba(6, 7, 10, 0.12); }
+
+    .group-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 48px 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .group-subhead h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .group-subhead span { font-size: 0.78rem; color: var(--text-soft); font-weight: 500; }
+
+    .project-group.hidden { display: none; }
+
+    /* =========================================================
+       FEATURED MOBILE & WEB APPS (VMT & KHEDUT MITRA)
     ========================================================= */
     .featured-stack {
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      gap: 30px;
     }
 
     .featured-card {
       display: grid;
       grid-template-columns: 1.02fr 1fr;
-      gap: 0;
       border-radius: var(--radius-xl);
       border: 1px solid rgba(255, 255, 255, 0.10);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.015));
       overflow: hidden;
       transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
-      position: relative;
     }
 
     .featured-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.50);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.52);
     }
 
-    .featured-card.theme-vmt:hover {
-      border-color: rgba(192, 132, 252, 0.42);
-    }
+    .featured-card.theme-vmt:hover { border-color: rgba(192, 132, 252, 0.44); }
+    .featured-card.theme-khedut:hover { border-color: rgba(52, 211, 153, 0.44); }
 
-    .featured-card.theme-khedut:hover {
-      border-color: rgba(52, 211, 153, 0.42);
-    }
+    .featured-card.reverse .featured-visual { order: 2; }
+    .featured-card.reverse .featured-body { order: 1; }
 
-    .featured-card.reverse .featured-visual {
-      order: 2;
-    }
-
-    .featured-card.reverse .featured-body {
-      order: 1;
-    }
-
-    /* Visual stage (supports custom SVG/CSS mockup OR real screenshot) */
     .featured-visual {
       position: relative;
-      min-height: 490px;
+      min-height: 492px;
       padding: 28px 24px 66px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      cursor: pointer;
     }
 
     .theme-vmt .featured-visual {
       background:
-        radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.30), transparent 45%),
+        radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.30), transparent 46%),
         radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.38), transparent 50%),
         linear-gradient(145deg, #170f28, #0f1020);
     }
@@ -767,7 +785,7 @@ r pp<!DOCTYPE html>
     .theme-khedut .featured-visual {
       background:
         radial-gradient(circle at 20% 22%, rgba(251, 191, 36, 0.20), transparent 44%),
-        radial-gradient(circle at 82% 76%, rgba(16, 185, 129, 0.34), transparent 50%),
+        radial-gradient(circle at 82% 76%, rgba(16, 185, 129, 0.36), transparent 50%),
         linear-gradient(145deg, #0b1f1a, #0c1418);
     }
 
@@ -778,25 +796,8 @@ r pp<!DOCTYPE html>
         linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
       background-size: 32px 32px;
-      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      mask-image: radial-gradient(circle at center, black 35%, transparent 86%);
       pointer-events: none;
-    }
-
-    .visual-real-photo {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      max-height: 410px;
-      object-fit: cover;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      transition: transform 0.5s var(--ease);
-    }
-
-    .featured-card:hover .visual-real-photo {
-      transform: scale(1.03);
     }
 
     /* 3-Phone Fanned Real App Screenshot Showcase */
@@ -820,7 +821,7 @@ r pp<!DOCTYPE html>
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
       cursor: pointer;
-      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), z-index 0s;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
     }
 
     .phone-frame img {
@@ -830,46 +831,16 @@ r pp<!DOCTYPE html>
       object-position: top center;
       border-radius: 22px;
       background: #fff;
-      display: block;
     }
 
-    .phone-frame.phone-left {
-      transform: translateX(-118px) translateY(14px) rotate(-8deg) scale(0.84);
-      opacity: 0.92;
-      z-index: 1;
-    }
+    .phone-frame.phone-left { transform: translateX(-118px) translateY(14px) rotate(-8deg) scale(0.84); opacity: 0.92; z-index: 1; }
+    .phone-frame.phone-center { width: 190px; transform: translateY(-6px); z-index: 3; box-shadow: 0 34px 80px rgba(0, 0, 0, 0.72); }
+    .phone-frame.phone-right { transform: translateX(118px) translateY(14px) rotate(8deg) scale(0.84); opacity: 0.92; z-index: 2; }
 
-    .phone-frame.phone-center {
-      width: 190px;
-      transform: translateY(-6px) scale(1);
-      z-index: 3;
-      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.72);
-    }
-
-    .phone-frame.phone-right {
-      transform: translateX(118px) translateY(14px) rotate(8deg) scale(0.84);
-      opacity: 0.92;
-      z-index: 2;
-    }
-
-    .featured-card:hover .phone-frame.phone-left {
-      transform: translateX(-134px) translateY(8px) rotate(-10deg) scale(0.86);
-      opacity: 1;
-    }
-
-    .featured-card:hover .phone-frame.phone-center {
-      transform: translateY(-12px) scale(1.03);
-    }
-
-    .featured-card:hover .phone-frame.phone-right {
-      transform: translateX(134px) translateY(8px) rotate(10deg) scale(0.86);
-      opacity: 1;
-    }
-
-    .phone-frame:hover {
-      z-index: 5 !important;
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.85);
-    }
+    .featured-card:hover .phone-frame.phone-left { transform: translateX(-134px) translateY(8px) rotate(-10deg) scale(0.86); opacity: 1; }
+    .featured-card:hover .phone-frame.phone-center { transform: translateY(-12px) scale(1.03); }
+    .featured-card:hover .phone-frame.phone-right { transform: translateX(134px) translateY(8px) rotate(10deg) scale(0.86); opacity: 1; }
+    .phone-frame:hover { z-index: 5 !important; box-shadow: 0 36px 90px rgba(0, 0, 0, 0.85); }
 
     .visual-note {
       position: absolute;
@@ -882,333 +853,50 @@ r pp<!DOCTYPE html>
       gap: 7px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(7, 8, 12, 0.80);
+      background: rgba(6, 7, 10, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(12px);
       font-size: 0.72rem;
       color: #e6eaf2;
       font-weight: 600;
       white-space: nowrap;
-      cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .visual-note:hover {
-      background: rgba(20, 24, 38, 0.92);
+      background: rgba(22, 26, 40, 0.94);
       border-color: rgba(165, 180, 252, 0.45);
     }
 
-    /* Sleek Mockup Composition (until real app screenshots are added) */
-    .mockup-stage {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 440px;
-      height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.5s var(--ease);
-    }
-
-    .featured-card:hover .mockup-stage {
-      transform: translateY(-4px) scale(1.015);
-    }
-
-    .mock-browser {
-      position: absolute;
-      left: 0;
-      top: 26px;
-      width: 78%;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(13, 15, 24, 0.88);
-      backdrop-filter: blur(16px);
-      overflow: hidden;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
-    }
-
-    .mock-browser-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .mock-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .mock-url {
-      margin-left: 8px;
-      font-size: 0.65rem;
-      color: #a1a8ba;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 3px 10px;
-      border-radius: 99px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .mock-browser-content {
-      padding: 16px;
-    }
-
-    .mock-phone {
-      position: absolute;
-      right: 4px;
-      bottom: 8px;
-      width: 172px;
-      border-radius: 26px;
-      padding: 8px;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      background: #0b0d14;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
-    }
-
-    .mock-phone-screen {
-      border-radius: 19px;
-      overflow: hidden;
-      padding: 14px 12px 16px;
-      min-height: 290px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .theme-vmt .mock-phone-screen {
-      background: linear-gradient(170deg, #241242, #12101f 62%, #1d122d);
-    }
-
-    .theme-khedut .mock-phone-screen {
-      background: linear-gradient(170deg, #0c3528, #0c1b18 60%, #10201a);
-    }
-
-    .mock-notch {
-      width: 48px;
-      height: 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.22);
-      margin: 0 auto 4px;
-    }
-
-    .mock-app-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
-
-    .mock-app-sub {
-      font-size: 0.62rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .mock-poster-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .mock-poster {
-      height: 70px;
-      border-radius: 10px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .mock-poster.p1 {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-    }
-
-    .mock-poster.p2 {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-    }
-
-    .mock-poster.p3 {
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
-    }
-
-    .mock-poster.p4 {
-      background: linear-gradient(135deg, #10b981, #0ea5e9);
-    }
-
-    .mock-browser-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .mock-mini-card {
-      border-radius: 9px;
-      padding: 10px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .mock-mini-bar {
-      height: 6px;
-      width: 68%;
-      border-radius: 99px;
-      margin-bottom: 6px;
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .mock-mini-bar.sm {
-      width: 44%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      margin-bottom: 0;
-    }
-
-    .mock-banner {
-      border-radius: 12px;
-      padding: 14px;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .theme-vmt .mock-banner {
-      background: linear-gradient(125deg, #7c3aed, #db2777);
-    }
-
-    .theme-khedut .mock-banner {
-      background: linear-gradient(125deg, #047857, #10b981);
-    }
-
-    .mock-banner-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .mock-banner-sub {
-      font-size: 0.65rem;
-      opacity: 0.88;
-    }
-
-    .mock-rate-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 9px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.62rem;
-    }
-
-    .mock-rate-name {
-      font-weight: 600;
-      color: #f3f7f5;
-    }
-
-    .mock-rate-val {
-      font-weight: 700;
-      color: #6ee7b7;
-    }
-
-    .mock-lang-pills {
-      display: flex;
-      gap: 4px;
-      margin-top: auto;
-    }
-
-    .mock-lang-pills span {
-      flex: 1;
-      text-align: center;
-      padding: 4px 2px;
-      border-radius: 6px;
-      font-size: 0.56rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.08);
-      color: #d1fae5;
-    }
-
-    .mock-lang-pills span.active {
-      background: rgba(16, 185, 129, 0.35);
-      border: 1px solid rgba(52, 211, 153, 0.5);
-      color: #fff;
-    }
-
-    .mock-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .mock-chip {
-      padding: 4px 8px;
-      border-radius: 99px;
-      font-size: 0.56rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.11);
-      color: #f5f3ff;
-    }
-
-    /* Featured body */
     .featured-body {
-      padding: 40px 42px;
+      position: relative;
+      z-index: 1;
+      padding: 38px 40px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
     }
 
-    .featured-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .featured-badges { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .featured-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-size: clamp(1.7rem, 2.7vw, 2.25rem);
       line-height: 1.1;
       letter-spacing: -0.035em;
     }
 
-    .featured-subtitle {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-top: 6px;
-    }
+    .featured-subtitle { font-size: 0.9rem; font-weight: 600; margin-top: 5px; }
+    .theme-vmt .featured-subtitle { color: #e879f9; }
+    .theme-khedut .featured-subtitle { color: #34d399; }
 
-    .theme-vmt .featured-subtitle {
-      color: #e879f9;
-    }
-
-    .theme-khedut .featured-subtitle {
-      color: #34d399;
-    }
-
-    .featured-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.72;
-    }
+    .featured-desc { color: var(--text-muted); font-size: 0.94rem; line-height: 1.7; }
 
     .feature-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 16px;
+      gap: 8px 14px;
       list-style: none;
     }
 
@@ -1216,9 +904,9 @@ r pp<!DOCTYPE html>
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-size: 0.82rem;
-      color: #c9d0dd;
-      line-height: 1.45;
+      font-size: 0.81rem;
+      color: #ccd3e0;
+      line-height: 1.44;
     }
 
     .feature-check {
@@ -1226,61 +914,263 @@ r pp<!DOCTYPE html>
       height: 16px;
       border-radius: 50%;
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 1px;
       display: grid;
       place-items: center;
+      font-size: 0.65rem;
+      font-weight: 800;
     }
 
-    .theme-vmt .feature-check {
-      background: rgba(192, 132, 252, 0.16);
-      color: #e879f9;
-    }
-
-    .theme-khedut .feature-check {
-      background: rgba(52, 211, 153, 0.16);
-      color: #34d399;
-    }
-
-    .tech-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tech-pill {
-      padding: 5px 10px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(255, 255, 255, 0.035);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #cfd5e2;
-    }
+    .theme-vmt .feature-check { background: rgba(192, 132, 252, 0.16); color: #e879f9; }
+    .theme-khedut .feature-check { background: rgba(52, 211, 153, 0.16); color: #34d399; }
 
     .featured-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       padding-top: 4px;
     }
 
-    .store-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.025);
+    .featured-actions .btn { padding: 9px 13px; font-size: 0.8rem; }
+
+    /* =========================================================
+       WEB SYSTEMS GRID (BROWSER-FRAMED CASE STUDY CARDS)
+    ========================================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
 
-    .store-note svg {
-      width: 15px;
-      height: 15px;
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.015));
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Browser frame visual stage */
+    .project-stage {
+      position: relative;
+      padding: 18px 18px 0;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.18), transparent 55%),
+        linear-gradient(145deg, #121521, #0d0f17);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .project-stage.stage-travel {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.24), transparent 52%),
+        linear-gradient(145deg, #0e1a24, #0b0e16);
+    }
+    .project-stage.stage-pos {
+      background:
+        radial-gradient(circle at 82% 15%, rgba(16, 185, 129, 0.22), transparent 52%),
+        linear-gradient(145deg, #0d1d17, #0b0e16);
+    }
+    .project-stage.stage-hr {
+      background:
+        radial-gradient(circle at 82% 15%, rgba(59, 130, 246, 0.22), transparent 52%),
+        linear-gradient(145deg, #0f1626, #0b0e16);
+    }
+    .project-stage.stage-invoice {
+      background:
+        radial-gradient(circle at 82% 15%, rgba(168, 85, 247, 0.22), transparent 52%),
+        linear-gradient(145deg, #161124, #0b0e16);
+    }
+
+    .browser-window {
+      border-radius: 12px 12px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-bottom: none;
+      background: #10131c;
+      overflow: hidden;
+      box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .browser-dots { display: flex; align-items: center; gap: 5px; }
+    .browser-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: block;
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .browser-dots i:nth-child(1) { background: #fb7185; opacity: 0.78; }
+    .browser-dots i:nth-child(2) { background: #fbbf24; opacity: 0.78; }
+    .browser-dots i:nth-child(3) { background: #34d399; opacity: 0.78; }
+
+    .browser-slug {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: #a9b1c2;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .browser-shot-count {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: #c7d2fe;
+      white-space: nowrap;
+    }
+
+    .browser-viewport {
+      aspect-ratio: 16 / 9.4;
+      overflow: hidden;
+      background: #141824;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .browser-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.6s var(--ease);
+    }
+
+    /* Crisp document fit for portrait Invoice template screenshot */
+    .browser-viewport.doc-fit {
+      padding: 12px;
+      background: linear-gradient(155deg, #1b1e2e, #11131e);
+    }
+
+    .browser-viewport.doc-fit img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-card:hover .browser-viewport img {
+      transform: scale(1.045);
+    }
+
+    .project-body {
+      position: relative;
+      z-index: 1;
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-index {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .project-body h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.32rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.64;
+    }
+
+    .project-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .project-highlights li {
+      font-size: 0.8rem;
+      color: #c7cfdd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-highlights li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-soft);
       flex-shrink: 0;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-action-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e4e8f2;
+    }
+
+    .project-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.95rem;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .project-card:hover .project-arrow {
+      background: #fff;
+      color: #06070a;
+      transform: translate(2px, -2px);
     }
 
     /* =========================================================
@@ -1289,24 +1179,20 @@ r pp<!DOCTYPE html>
     .about-grid {
       display: grid;
       grid-template-columns: 0.78fr 1.22fr;
-      gap: 68px;
+      gap: 64px;
       align-items: center;
     }
 
-    .about-image {
-      position: relative;
-      max-width: 390px;
-    }
-
+    .about-image { position: relative; max-width: 380px; }
     .about-image img {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
+      object-position: center 20%;
       border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       position: relative;
       z-index: 1;
-      filter: contrast(1.03);
     }
 
     .about-image::after {
@@ -1320,27 +1206,29 @@ r pp<!DOCTYPE html>
 
     .about-content p {
       color: var(--text-muted);
-      margin-bottom: 16px;
-      font-size: 1rem;
-      line-height: 1.75;
+      margin-bottom: 14px;
+      font-size: 0.99rem;
+      line-height: 1.74;
     }
 
     .skill-groups {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 28px;
+      gap: 12px;
+      margin-top: 26px;
     }
 
     .skill-group {
       padding: 16px 18px;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.028);
+      transition: border-color 0.25s ease;
     }
+    .skill-group:hover { border-color: rgba(165, 180, 252, 0.28); }
 
     .skill-group-title {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1348,19 +1236,14 @@ r pp<!DOCTYPE html>
       margin-bottom: 10px;
     }
 
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
+    .skills { display: flex; flex-wrap: wrap; gap: 6px; }
     .skill {
       padding: 5px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 7px;
       background: rgba(255, 255, 255, 0.04);
-      color: #d6dbe6;
-      font-size: 0.76rem;
+      color: #d9deea;
+      font-size: 0.75rem;
       font-weight: 500;
     }
 
@@ -1372,7 +1255,7 @@ r pp<!DOCTYPE html>
       border-radius: var(--radius-xl);
       border: 1px solid rgba(255, 255, 255, 0.10);
       background:
-        radial-gradient(circle at 95% 0%, rgba(99, 102, 241, 0.14), transparent 38%),
+        radial-gradient(circle at 95% 0%, rgba(99, 102, 241, 0.15), transparent 38%),
         rgba(255, 255, 255, 0.025);
     }
 
@@ -1382,23 +1265,13 @@ r pp<!DOCTYPE html>
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 28px;
-      padding-bottom: 24px;
+      margin-bottom: 26px;
+      padding-bottom: 22px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .exp-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      letter-spacing: -0.03em;
-    }
-
-    .exp-org {
-      color: var(--accent-soft);
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
+    .exp-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.5rem, 2.5vw, 2rem); letter-spacing: -0.03em; }
+    .exp-org { color: var(--accent-soft); font-weight: 600; font-size: 0.94rem; margin-top: 3px; }
 
     .exp-grid {
       display: grid;
@@ -1413,14 +1286,10 @@ r pp<!DOCTYPE html>
       padding: 18px;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.026);
       transition: border-color 0.25s ease, transform 0.25s var(--ease);
     }
-
-    .exp-item:hover {
-      border-color: rgba(165, 180, 252, 0.28);
-      transform: translateY(-2px);
-    }
+    .exp-item:hover { border-color: rgba(165, 180, 252, 0.3); transform: translateY(-2px); }
 
     .exp-icon {
       width: 36px;
@@ -1430,160 +1299,12 @@ r pp<!DOCTYPE html>
       display: grid;
       place-items: center;
       background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(129, 140, 248, 0.26);
+      border: 1px solid rgba(129, 140, 248, 0.28);
       color: var(--accent-soft);
     }
-
-    .exp-icon svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .exp-item h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.35;
-    }
-
-    .exp-item p {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-
-    /* =========================================================
-       OTHER PROJECTS GRID
-    ========================================================= */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .project {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 22px;
-      background: #0f1118;
-      cursor: pointer;
-      transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .project:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-hover);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
-    }
-
-    .project-image {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #161923;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s var(--ease), filter 0.4s ease;
-    }
-
-    .project:hover .project-image img {
-      transform: scale(1.05);
-      filter: brightness(0.82);
-    }
-
-    .project-number {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(7, 8, 12, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      font-size: 0.70rem;
-      font-weight: 700;
-    }
-
-    .project-shot-count {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(7, 8, 12, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
-      color: #d6dbe6;
-      font-size: 0.70rem;
-      font-weight: 600;
-    }
-
-    .project-content {
-      padding: 22px 24px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .project-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-    }
-
-    .project-content h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.28rem;
-      letter-spacing: -0.02em;
-    }
-
-    .project-content p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.62;
-      padding-right: 34px;
-    }
-
-    .project-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      padding-top: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #cbd2e0;
-    }
-
-    .project-arrow {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-weight: 700;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
-    }
-
-    .project:hover .project-arrow {
-      background: #fff;
-      color: #07080c;
-      transform: translate(2px, -2px);
-    }
+    .exp-icon svg { width: 17px; height: 17px; }
+    .exp-item h4 { font-size: 0.89rem; font-weight: 600; color: #fff; line-height: 1.35; }
+    .exp-item p { font-size: 0.77rem; color: var(--text-soft); margin-top: 4px; line-height: 1.5; }
 
     /* =========================================================
        BLOG
@@ -1592,85 +1313,52 @@ r pp<!DOCTYPE html>
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      margin-top: 42px;
+      margin-top: 38px;
     }
 
     .blog-card {
-      padding: 26px;
-      min-height: 210px;
+      padding: 24px;
+      min-height: 196px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.026);
       display: flex;
       flex-direction: column;
       transition: transform 0.3s var(--ease), background 0.3s ease, border-color 0.3s ease;
     }
-
-    .blog-card:hover {
-      transform: translateY(-5px);
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(165, 180, 252, 0.28);
-    }
-
-    .blog-number {
-      color: var(--accent-soft);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      margin-bottom: 20px;
-    }
-
-    .blog-card h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-
-    .blog-card p {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.68;
-    }
+    .blog-card:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.05); border-color: rgba(165, 180, 252, 0.28); }
+    .blog-number { color: var(--accent-soft); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; margin-bottom: 18px; }
+    .blog-card h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; margin-bottom: 8px; }
+    .blog-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.66; }
 
     /* =========================================================
        CONTACT
     ========================================================= */
-    #contact {
-      padding-bottom: 84px;
-    }
+    #contact { padding-bottom: 80px; }
 
     .contact-box {
       position: relative;
       overflow: hidden;
-      padding: 64px;
+      padding: 62px;
       border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 30px;
       background:
-        radial-gradient(circle at 90% 12%, rgba(99, 102, 241, 0.22), transparent 36%),
-        radial-gradient(circle at 12% 90%, rgba(16, 185, 129, 0.14), transparent 34%),
+        radial-gradient(circle at 90% 12%, rgba(99, 102, 241, 0.24), transparent 36%),
+        radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.14), transparent 34%),
         rgba(255, 255, 255, 0.028);
     }
 
     .contact-box h2 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-size: clamp(2.3rem, 5vw, 4rem);
       line-height: 1.02;
       letter-spacing: -0.05em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .contact-box>p {
-      color: var(--text-muted);
-      max-width: 560px;
-      margin-bottom: 32px;
-      font-size: 1rem;
-    }
+    .contact-box > p { color: var(--text-muted); max-width: 560px; margin-bottom: 30px; font-size: 0.99rem; }
 
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 11px; }
 
     .contact-link {
       display: inline-flex;
@@ -1679,58 +1367,28 @@ r pp<!DOCTYPE html>
       padding: 12px 16px;
       border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 12px;
-      background: rgba(7, 8, 12, 0.42);
-      color: #dce0ea;
-      font-size: 0.86rem;
+      background: rgba(6, 7, 10, 0.48);
+      color: #dde2ec;
+      font-size: 0.85rem;
       font-weight: 500;
-      transition: transform 0.25s var(--ease), border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
     }
-
-    .contact-link svg {
-      width: 16px;
-      height: 16px;
-      opacity: 0.85;
-    }
-
-    .contact-link:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.30);
-      background: rgba(255, 255, 255, 0.08);
-      transform: translateY(-2px);
-    }
+    .contact-link svg { width: 16px; height: 16px; opacity: 0.88; }
+    .contact-link:hover { color: #fff; border-color: rgba(255, 255, 255, 0.30); background: rgba(255, 255, 255, 0.09); transform: translateY(-2px); }
 
     /* =========================================================
        FOOTER
     ========================================================= */
     footer {
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 28px 0;
+      padding: 26px 0;
       color: var(--text-soft);
       font-size: 0.82rem;
     }
 
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .footer-links a {
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: #fff;
-    }
-
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; align-items: center; gap: 18px; }
+    .footer-links a:hover { color: #fff; }
     .back-top {
       display: inline-flex;
       align-items: center;
@@ -1738,43 +1396,35 @@ r pp<!DOCTYPE html>
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.10);
-      color: #cbd2e0;
+      color: #cfd5e3;
       font-size: 0.78rem;
       font-weight: 500;
-      transition: background 0.2s ease, color 0.2s ease;
     }
-
-    .back-top:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-    }
+    .back-top:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 
     /* =========================================================
-       DETAIL MODAL (VMT & KHEDUT MITRA)
+       UNIFIED CASE STUDY MODAL (ALL 6 PROJECTS)
     ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 9000;
-      padding: 24px;
+      padding: 22px;
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(4, 5, 8, 0.86);
+      background: rgba(3, 4, 7, 0.88);
       backdrop-filter: blur(14px);
     }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
+    .modal-backdrop.active { display: flex; }
 
     .modal-dialog {
-      width: min(760px, 100%);
+      width: min(820px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 26px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #0e1017;
+      background: var(--bg-modal);
       box-shadow: var(--shadow-lg);
       padding: 32px;
       position: relative;
@@ -1782,15 +1432,8 @@ r pp<!DOCTYPE html>
     }
 
     @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.98);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-close {
@@ -1808,36 +1451,20 @@ r pp<!DOCTYPE html>
       color: #fff;
       transition: background 0.2s ease, color 0.2s ease;
     }
-
-    .modal-close:hover {
-      background: #fff;
-      color: #07080c;
-    }
+    .modal-close:hover { background: #fff; color: #06070a; }
 
     .modal-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
       letter-spacing: -0.03em;
-      margin: 12px 0 6px;
-      padding-right: 40px;
+      margin: 12px 0 5px;
+      padding-right: 44px;
     }
-
-    .modal-subtitle {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--accent-soft);
-      margin-bottom: 16px;
-    }
-
-    .modal-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 22px;
-    }
+    .modal-subtitle { font-size: 0.92rem; font-weight: 600; color: var(--accent-soft); margin-bottom: 14px; }
+    .modal-desc { color: var(--text-muted); font-size: 0.94rem; line-height: 1.7; margin-bottom: 22px; }
 
     .modal-section-title {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -1855,73 +1482,48 @@ r pp<!DOCTYPE html>
 
     .modal-features li {
       font-size: 0.84rem;
-      color: #d6dbe6;
+      color: #d8dceb;
       display: flex;
       align-items: flex-start;
       gap: 8px;
     }
-
-    .modal-features li::before {
-      content: "✓";
-      color: var(--success);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .modal-gallery-note {
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.025);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
+    .modal-features li::before { content: "✓"; color: var(--success); font-weight: 700; flex-shrink: 0; }
 
     .modal-gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
       gap: 12px;
       margin-bottom: 22px;
     }
+    .modal-gallery-grid.portrait { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .modal-gallery-grid.landscape { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); }
 
-    .modal-shot {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-    }
-
+    .modal-shot { display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
     .modal-shot img {
       width: 100%;
-      aspect-ratio: 9 / 19;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: #141824;
       object-fit: cover;
       object-position: top center;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #fff;
       transition: transform 0.25s var(--ease), border-color 0.25s ease;
     }
-
-    .modal-shot:hover img {
-      transform: translateY(-3px);
-      border-color: var(--accent-soft);
-    }
-
-    .modal-shot span {
-      font-size: 0.71rem;
-      color: var(--text-muted);
-      text-align: center;
-      font-weight: 500;
-    }
+    .modal-gallery-grid.portrait .modal-shot img { aspect-ratio: 9 / 19; background: #fff; }
+    .modal-gallery-grid.landscape .modal-shot img { aspect-ratio: 16 / 10; }
+    .modal-shot:hover img { transform: translateY(-3px); border-color: var(--accent-soft); }
+    .modal-shot span { font-size: 0.72rem; color: var(--text-muted); text-align: center; font-weight: 500; }
 
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
+
+    .modal-cta-group,
+    .modal-nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     /* =========================================================
        LIGHTBOX
@@ -1934,45 +1536,34 @@ r pp<!DOCTYPE html>
       align-items: center;
       justify-content: center;
       gap: 14px;
-      padding: 28px;
-      background: rgba(4, 5, 8, 0.95);
+      padding: 26px;
+      background: rgba(3, 4, 7, 0.96);
       backdrop-filter: blur(14px);
       z-index: 9999;
     }
-
-    .lightbox.active {
-      display: flex;
-    }
-
+    .lightbox.active { display: flex; }
     .lightbox img {
-      max-width: min(1040px, 90vw);
-      max-height: 76vh;
+      max-width: min(1060px, 90vw);
+      max-height: 78vh;
       object-fit: contain;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.85);
     }
-
     .lightbox-caption {
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       background: rgba(255, 255, 255, 0.06);
       font-size: 0.84rem;
-      color: #e2e6ef;
+      color: #e6eaf2;
     }
+    .lightbox-counter { color: var(--accent-soft); font-weight: 700; }
 
-    .lightbox-counter {
-      color: var(--accent-soft);
-      font-weight: 700;
-    }
-
-    .lightbox-close,
-    .lightbox-prev,
-    .lightbox-next {
+    .lightbox-close, .lightbox-prev, .lightbox-next {
       position: absolute;
       width: 46px;
       height: 46px;
@@ -1984,33 +1575,10 @@ r pp<!DOCTYPE html>
       color: #fff;
       transition: background 0.2s ease, color 0.2s ease;
     }
-
-    .lightbox-close:hover,
-    .lightbox-prev:hover,
-    .lightbox-next:hover {
-      background: #fff;
-      color: #07080c;
-    }
-
-    .lightbox-close {
-      top: 22px;
-      right: 22px;
-      font-size: 24px;
-    }
-
-    .lightbox-prev {
-      left: 22px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 24px;
-    }
-
-    .lightbox-next {
-      right: 22px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 24px;
-    }
+    .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: #fff; color: #06070a; }
+    .lightbox-close { top: 20px; right: 20px; font-size: 24px; }
+    .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); font-size: 24px; }
 
     /* Toast */
     .toast {
@@ -2021,208 +1589,74 @@ r pp<!DOCTYPE html>
       z-index: 10000;
       padding: 10px 18px;
       border-radius: 999px;
-      background: #141724;
-      border: 1px solid rgba(165, 180, 252, 0.35);
+      background: #141824;
+      border: 1px solid rgba(165, 180, 252, 0.38);
       color: #fff;
       font-size: 0.82rem;
       font-weight: 600;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s var(--ease);
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* =========================================================
        RESPONSIVE
     ========================================================= */
     @media (max-width: 1040px) {
-      .featured-card {
-        grid-template-columns: 1fr;
-      }
-
-      .featured-card.reverse .featured-visual {
-        order: 1;
-      }
-
-      .featured-card.reverse .featured-body {
-        order: 2;
-      }
-
-      .featured-visual {
-        min-height: 410px;
-      }
-
-      .exp-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-card.reverse .featured-visual { order: 1; }
+      .featured-card.reverse .featured-body { order: 2; }
+      .featured-visual { min-height: 440px; }
+      .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 900px) {
-
-      .nav-links,
-      .nav-cta {
-        display: none;
-      }
-
-      .nav-toggle {
-        display: inline-flex;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 54px;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 44px;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .blog-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .hero { grid-template-columns: 1fr; gap: 50px; }
+      .about-grid { grid-template-columns: 1fr; gap: 42px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
-      section {
-        padding: 78px 0;
-      }
+      section { padding: 74px 0; }
+      .container { width: min(var(--container), calc(100% - 28px)); }
+      #home { min-height: auto; padding: 108px 0 64px; }
+      .hero h1 { font-size: clamp(2.55rem, 13vw, 3.85rem); }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .stat-value { font-size: 1.25rem; }
 
-      .container {
-        width: min(var(--container), calc(100% - 28px));
-      }
+      .profile-card { width: 100%; max-width: 306px; transform: none; }
+      .tag-one { left: 8px; top: -14px; }
+      .tag-two { right: 8px; bottom: 84px; }
 
-      #home {
-        min-height: auto;
-        padding: 112px 0 68px;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.6rem, 13vw, 4rem);
-      }
-
-      .hero-stats {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-
-      .stat-value {
-        font-size: 1.25rem;
-      }
-
-      .profile-card {
-        width: 100%;
-        max-width: 310px;
-        transform: none;
-      }
-
-      .tag-one {
-        left: 6px;
-        top: -14px;
-      }
-
-      .tag-two {
-        right: 6px;
-        bottom: 86px;
-      }
-
-      .section-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        margin-bottom: 34px;
-      }
-
-      .featured-visual {
-        padding: 20px 14px 58px;
-        min-height: 360px;
-      }
-
-      .phones-showcase {
-        max-width: 340px;
-        height: 310px;
-      }
-
-      .phone-frame {
-        width: 132px;
-        padding: 5px;
-        border-radius: 22px;
-      }
-
-      .phone-frame img {
-        border-radius: 17px;
-      }
-
-      .phone-frame.phone-center {
-        width: 146px;
-      }
-
-      .phone-frame.phone-left {
-        transform: translateX(-88px) translateY(10px) rotate(-7deg) scale(0.84);
-      }
-
-      .phone-frame.phone-right {
-        transform: translateX(88px) translateY(10px) rotate(7deg) scale(0.84);
-      }
-
-      .featured-card:hover .phone-frame.phone-left {
-        transform: translateX(-92px) translateY(8px) rotate(-8deg) scale(0.85);
-      }
-
-      .featured-card:hover .phone-frame.phone-right {
-        transform: translateX(92px) translateY(8px) rotate(8deg) scale(0.85);
-      }
-
-      .mockup-stage {
-        height: 300px;
-        transform: scale(0.88);
-      }
-
-      .featured-body {
-        padding: 26px 22px;
-      }
-
-      .feature-list,
-      .skill-groups,
-      .exp-grid,
-      .blog-grid,
-      .modal-features {
-        grid-template-columns: 1fr;
-      }
-
-      .exp-card {
-        padding: 26px 20px;
-      }
-
-      .contact-box {
-        padding: 36px 22px;
-      }
-
-      .modal-dialog {
-        padding: 24px 18px;
-      }
-
-      .lightbox-prev {
-        left: 10px;
-      }
-
-      .lightbox-next {
-        right: 10px;
-      }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .group-subhead { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .featured-visual { padding: 20px 14px 60px; min-height: 360px; }
+      .phones-showcase { max-width: 330px; height: 304px; }
+      .phone-frame { width: 130px; padding: 5px; border-radius: 22px; }
+      .phone-frame img { border-radius: 17px; }
+      .phone-frame.phone-center { width: 144px; }
+      .phone-frame.phone-left { transform: translateX(-86px) translateY(10px) rotate(-7deg) scale(0.84); }
+      .phone-frame.phone-right { transform: translateX(86px) translateY(10px) rotate(7deg) scale(0.84); }
+      .featured-body { padding: 24px 20px; }
+      .feature-list, .skill-groups, .exp-grid, .blog-grid, .modal-features { grid-template-columns: 1fr; }
+      .exp-card { padding: 24px 18px; }
+      .contact-box { padding: 34px 20px; }
+      .modal-dialog { padding: 22px 16px; }
+      .modal-actions { flex-direction: column; align-items: stretch; }
+      .modal-cta-group, .modal-nav-group { justify-content: space-between; }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
     }
   </style>
 </head>
-
 <body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- =======================================================
        NAVBAR
@@ -2235,10 +1669,9 @@ r pp<!DOCTYPE html>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#featured">Featured</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#work">Projects</a>
         <a href="#blog">Blog</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -2258,10 +1691,9 @@ r pp<!DOCTYPE html>
   </header>
 
   <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="#featured">Featured Apps</a>
+    <a href="#projects">All Projects</a>
     <a href="#about">About Me</a>
     <a href="#experience">Experience</a>
-    <a href="#work">More Projects</a>
     <a href="#blog">Blog</a>
     <a href="#contact">Contact</a>
   </div>
@@ -2274,7 +1706,7 @@ r pp<!DOCTYPE html>
       <div>
         <div class="hero-eyebrow">
           <span class="pulse"></span>
-          Building web, Android &amp; iOS products · Invention Hill
+          Full-Stack &amp; Cross-Platform Developer · Invention Hill
         </div>
 
         <h1>
@@ -2282,32 +1714,36 @@ r pp<!DOCTYPE html>
         </h1>
 
         <p class="hero-text">
-          Full-stack and cross-platform developer crafting production mobile apps,
-          web platforms, and business systems. From creative marketing tools like
-          <strong>VMT Templates</strong> to agriculture tech like
-          <strong>Khedut Mitra</strong>, I build products made for real users.
+          I design and build production mobile apps, web platforms, and business
+          management systems. From flagship products like <strong>VMT Templates</strong>
+          and <strong>Khedut Mitra</strong> to custom POS, payroll, and booking platforms,
+          I focus on clean UI and reliable engineering.
         </p>
 
         <div class="hero-buttons">
-          <a href="#featured" class="btn btn-primary">
-            Explore Featured Work
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
+          <a href="#projects" class="btn btn-primary">
+            Explore All Projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
             </svg>
           </a>
           <a href="#contact" class="btn btn-secondary">Let's Talk</a>
         </div>
 
+        <div class="hero-quick-links">
+          <span class="hero-quick-label">Live:</span>
+          <a href="https://vmtemplate.cloud/" target="_blank" rel="noopener noreferrer" class="quick-pill">VMT Templates ↗</a>
+          <a href="https://mykhedut.in/" target="_blank" rel="noopener noreferrer" class="quick-pill">Khedut Mitra ↗</a>
+        </div>
+
         <div class="hero-stats">
           <div>
-            <div class="stat-value">6+</div>
-            <div class="stat-label">Projects Built</div>
+            <div class="stat-value">6</div>
+            <div class="stat-label">Complete Projects</div>
           </div>
           <div>
             <div class="stat-value">2</div>
-            <div class="stat-label">Flagship Platforms</div>
+            <div class="stat-label">Flagship Apps</div>
           </div>
           <div>
             <div class="stat-value">3</div>
@@ -2326,6 +1762,7 @@ r pp<!DOCTYPE html>
           <div class="profile-img-wrap">
             <img src="vasu.jpg" alt="Vasu Sejani">
           </div>
+
           <div class="profile-meta">
             <div>
               <div class="profile-name">Vasu Sejani</div>
@@ -2344,367 +1781,342 @@ r pp<!DOCTYPE html>
   </section>
 
   <!-- =======================================================
-       FEATURED PROJECTS (VMT & KHEDUT MITRA)
+       ALL PROJECTS (UNIFIED WITH CATEGORY FILTER)
   ======================================================== -->
-  <section id="featured" class="section-divider">
+  <section id="projects" class="section-divider">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head">
         <div>
-          <div class="section-label">Flagship Products · Invention Hill</div>
-          <h2 class="section-title">Featured apps &amp; platforms.</h2>
+          <div class="section-label">Selected Work · 6 Case Studies</div>
+          <h2 class="section-title">Projects I've built.</h2>
         </div>
         <p class="section-description">
-          Production web and mobile applications built with modern cross-platform
-          and backend architectures — live websites and app store links below.
+          Flagship cross-platform mobile apps developed with Invention Hill alongside
+          complete full-stack business web systems. Click any project for its full case
+          study and screenshot gallery.
         </p>
       </div>
 
-      <div class="featured-stack">
+      <!-- Filter Tabs -->
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">
+          All Projects <span class="filter-count">6</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="mobile" role="tab" aria-selected="false">
+          Mobile Apps <span class="filter-count">2</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">
+          Web Systems <span class="filter-count">4</span>
+        </button>
+      </div>
 
-        <!-- 1. VMT – VMT Templates -->
-        <article class="featured-card theme-vmt reveal" data-featured="vmt">
-          <div class="featured-visual" onclick="openFeaturedModal('vmt')" role="button" tabindex="0"
-            aria-label="View VMT Templates details" id="visual-vmt">
-            <div class="visual-grid-bg"></div>
+      <!-- GROUP 1: FLAGSHIP MOBILE & WEB APPS -->
+      <div class="project-group" data-group="mobile">
+        <div class="group-subhead">
+          <h3>Flagship Apps &amp; Platforms · Invention Hill</h3>
+          <span>Real app screenshots · Public store links</span>
+        </div>
 
-            <!-- Styled App Preview Mockup (auto-replaced when real screenshots are added in JS) -->
-            <div class="mockup-stage">
-              <div class="mock-browser">
-                <div class="mock-browser-bar">
-                  <span class="mock-dot"></span>
-                  <span class="mock-dot"></span>
-                  <span class="mock-dot"></span>
-                  <span class="mock-url">vmtemplate.cloud</span>
-                </div>
-                <div class="mock-browser-content">
-                  <div class="mock-banner">
-                    <div class="mock-banner-title">VMT Poster Studio</div>
-                    <div class="mock-banner-sub">Festival, Business &amp; Social Media Templates</div>
-                  </div>
-                  <div class="mock-browser-cards">
-                    <div class="mock-mini-card">
-                      <div class="mock-mini-bar" style="background:linear-gradient(90deg,#f472b6,#a855f7);"></div>
-                      <div class="mock-mini-bar sm"></div>
-                    </div>
-                    <div class="mock-mini-card">
-                      <div class="mock-mini-bar" style="background:linear-gradient(90deg,#fbbf24,#f97316);"></div>
-                      <div class="mock-mini-bar sm"></div>
-                    </div>
-                    <div class="mock-mini-card">
-                      <div class="mock-mini-bar" style="background:linear-gradient(90deg,#60a5fa,#818cf8);"></div>
-                      <div class="mock-mini-bar sm"></div>
-                    </div>
-                  </div>
-                  <div class="mock-chip-row" style="margin-top:12px;">
-                    <span class="mock-chip">Frames</span>
-                    <span class="mock-chip">Video Editor</span>
-                    <span class="mock-chip">Marketplace</span>
-                    <span class="mock-chip">Events</span>
-                  </div>
-                </div>
+        <div class="featured-stack">
+          <!-- VMT -->
+          <article class="featured-card theme-vmt spotlight reveal">
+            <div class="featured-visual" id="visual-vmt">
+              <div class="visual-grid-bg"></div>
+            </div>
+
+            <div class="featured-body">
+              <div class="featured-badges">
+                <span class="badge badge-org">Invention Hill</span>
+                <span class="badge badge-live"><span class="badge-dot"></span>Google Play &amp; App Store</span>
               </div>
 
-              <div class="mock-phone">
-                <div class="mock-phone-screen">
-                  <div class="mock-notch"></div>
-                  <div>
-                    <div class="mock-app-title">VMT Templates</div>
-                    <div class="mock-app-sub">Create · Edit · Share</div>
-                  </div>
-                  <div class="mock-poster-grid">
-                    <div class="mock-poster p1">Festival Post</div>
-                    <div class="mock-poster p2">Business Ad</div>
-                    <div class="mock-poster p3">Event Invite</div>
-                    <div class="mock-poster p4">Reel Video</div>
-                  </div>
-                  <div class="mock-chip-row" style="margin-top:auto;">
-                    <span class="mock-chip" style="background:rgba(168,85,247,0.35);">Android</span>
-                    <span class="mock-chip" style="background:rgba(236,72,153,0.32);">iOS</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="visual-note">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <path d="m21 15-5-5L5 21"></path>
-              </svg>
-              UI preview · App screenshots coming soon
-            </div>
-          </div>
-
-          <div class="featured-body">
-            <div class="featured-badges">
-              <span class="badge badge-org">Invention Hill</span>
-              <span class="badge badge-live"><span class="badge-dot"></span>Google Play &amp; App Store</span>
-            </div>
-
-            <div>
-              <h3 class="featured-title">VMT – VMT Templates</h3>
-              <div class="featured-subtitle">A Digital Marketing &amp; Creative Design Platform</div>
-            </div>
-
-            <p class="featured-desc">
-              A creative design and digital marketing application that helps businesses,
-              creators, and individuals produce professional posters, social media posts,
-              and animated videos — available across Android, iOS, and the web.
-            </p>
-
-            <ul class="feature-list">
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Festival &amp; business poster templates</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Social media post creation</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Photo &amp; frame editing studio</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Video &amp; animated video creation</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Custom Poster Studio &amp; invitations</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Creative marketplace &amp; design assets</span>
-              </li>
-            </ul>
-
-            <div class="tech-row">
-              <span class="tech-pill">Kotlin</span>
-              <span class="tech-pill">Compose Multiplatform</span>
-              <span class="tech-pill">Swift</span>
-              <span class="tech-pill">Flutter</span>
-              <span class="tech-pill">TypeScript</span>
-              <span class="tech-pill">Node.js</span>
-              <span class="tech-pill">Express.js</span>
-              <span class="tech-pill">REST APIs</span>
-            </div>
-
-            <div class="featured-actions">
-              <a
-                href="https://vmtemplate.cloud/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-vmt"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M2 12h20"></path>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
-                  </path>
-                </svg>
-                Visit Website
-              </a>
-
-              <a
-                href="https://play.google.com/store/apps/details?id=ihill.vmt"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z" />
-                </svg>
-                Google Play
-              </a>
-
-              <a
-                href="https://apps.apple.com/in/app/vmt-poster-video-maker/id6847583055"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3 1.09.08 2.21-.53 2.89-1.36Z" />
-                </svg>
-                Also on App Store
-              </a>
-
-              <button class="btn btn-secondary btn-sm" onclick="openFeaturedModal('vmt')">
-                Details
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. Khedut Mitra – Digital Agriculture Platform -->
-        <article class="featured-card theme-khedut reverse reveal" data-featured="khedut">
-          <div class="featured-visual" onclick="openFeaturedModal('khedut')" role="button" tabindex="0"
-            aria-label="View Khedut Mitra details" id="visual-khedut">
-            <div class="visual-grid-bg"></div>
-
-            <!-- Styled App Preview Mockup (auto-replaced when real screenshots are added in JS) -->
-            <div class="mockup-stage">
-              <div class="mock-browser">
-                <div class="mock-browser-bar">
-                  <span class="mock-dot"></span>
-                  <span class="mock-dot"></span>
-                  <span class="mock-dot"></span>
-                  <span class="mock-url">mykhedut.in</span>
-                </div>
-                <div class="mock-browser-content">
-                  <div class="mock-banner">
-                    <div class="mock-banner-title">Khedut Mitra</div>
-                    <div class="mock-banner-sub">APMC Rates · Govt Schemes · Marketplace</div>
-                  </div>
-                  <div class="mock-browser-cards">
-                    <div class="mock-mini-card">
-                      <div class="mock-mini-bar" style="background:linear-gradient(90deg,#34d399,#10b981);"></div>
-                      <div class="mock-mini-bar sm"></div>
-                    </div>
-                    <div class="mock-mini-card">
-                      <div class="mock-mini-bar" style="background:linear-gradient(90deg,#fbbf24,#f59e0b);"></div>
-                      <div class="mock-mini-bar sm"></div>
-                    </div>
-                    <div class="mock-mini-card">
-                      <div class="mock-mini-bar" style="background:linear-gradient(90deg,#38bdf8,#0ea5e9);"></div>
-                      <div class="mock-mini-bar sm"></div>
-                    </div>
-                  </div>
-                  <div class="mock-chip-row" style="margin-top:12px;">
-                    <span class="mock-chip">Mandi Prices</span>
-                    <span class="mock-chip">Subsidies</span>
-                    <span class="mock-chip">Buy / Sell</span>
-                  </div>
-                </div>
+              <div>
+                <h3 class="featured-title">VMT – VMT Templates</h3>
+                <div class="featured-subtitle">A Digital Marketing &amp; Creative Design Platform</div>
               </div>
 
-              <div class="mock-phone">
-                <div class="mock-phone-screen">
-                  <div class="mock-notch"></div>
-                  <div>
-                    <div class="mock-app-title">Khedut Mitra</div>
-                    <div class="mock-app-sub">Today's APMC Market Rates</div>
-                  </div>
-                  <div class="mock-rate-row">
-                    <span class="mock-rate-name">Cotton · Rajkot</span>
-                    <span class="mock-rate-val">₹1,540</span>
-                  </div>
-                  <div class="mock-rate-row">
-                    <span class="mock-rate-name">Groundnut · Gondal</span>
-                    <span class="mock-rate-val">₹1,290</span>
-                  </div>
-                  <div class="mock-rate-row">
-                    <span class="mock-rate-name">Wheat · Amreli</span>
-                    <span class="mock-rate-val">₹565</span>
-                  </div>
-                  <div class="mock-rate-row">
-                    <span class="mock-rate-name">Govt. Schemes</span>
-                    <span class="mock-rate-val" style="color:#fcd34d;">View →</span>
-                  </div>
-                  <div class="mock-lang-pills">
-                    <span class="active">ગુજરાતી</span>
-                    <span>हिन्दी</span>
-                    <span>EN</span>
-                  </div>
+              <p class="featured-desc">
+                Creative design and digital marketing app helping businesses, creators, and
+                individuals craft posters, social media posts, invitations, and animated
+                videos across Android, iOS, and the web.
+              </p>
+
+              <ul class="feature-list">
+                <li><span class="feature-check">✓</span><span>Festival &amp; business poster templates</span></li>
+                <li><span class="feature-check">✓</span><span>Social media post creation</span></li>
+                <li><span class="feature-check">✓</span><span>Photo &amp; frame editing studio</span></li>
+                <li><span class="feature-check">✓</span><span>Video &amp; animated video creation</span></li>
+                <li><span class="feature-check">✓</span><span>Custom Poster Studio &amp; invitations</span></li>
+                <li><span class="feature-check">✓</span><span>Creative marketplace &amp; design assets</span></li>
+              </ul>
+
+              <div class="tech-row">
+                <span class="tech-pill">Kotlin</span>
+                <span class="tech-pill">Compose Multiplatform</span>
+                <span class="tech-pill">Swift</span>
+                <span class="tech-pill">Flutter</span>
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Express.js</span>
+                <span class="tech-pill">REST APIs</span>
+              </div>
+
+              <div class="featured-actions">
+                <a href="https://vmtemplate.cloud/" target="_blank" rel="noopener noreferrer" class="btn btn-vmt">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Visit Website
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=ihill.vmt" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/></svg>
+                  Google Play
+                </a>
+                <a href="https://apps.apple.com/in/app/vmt-poster-video-maker/id6847583055" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3 1.09.08 2.21-.53 2.89-1.36Z"/></svg>
+                  App Store
+                </a>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="openProjectModal('vmt')">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- KHEDUT MITRA -->
+          <article class="featured-card theme-khedut reverse spotlight reveal">
+            <div class="featured-visual" id="visual-khedut">
+              <div class="visual-grid-bg"></div>
+            </div>
+
+            <div class="featured-body">
+              <div class="featured-badges">
+                <span class="badge badge-org">Invention Hill</span>
+                <span class="badge badge-live"><span class="badge-dot"></span>Web Live</span>
+                <span class="badge badge-review"><span class="badge-dot"></span>Play Store In Review</span>
+              </div>
+
+              <div>
+                <h3 class="featured-title">Khedut Mitra</h3>
+                <div class="featured-subtitle">Digital Agriculture Platform · Your Farming Companion</div>
+              </div>
+
+              <p class="featured-desc">
+                Built to empower Indian farmers with daily APMC &amp; mandi market rates,
+                historical price info, agricultural government schemes, and a dedicated
+                farmer marketplace — in Gujarati, Hindi, and English.
+              </p>
+
+              <ul class="feature-list">
+                <li><span class="feature-check">✓</span><span>319+ APMC &amp; mandi market rates</span></li>
+                <li><span class="feature-check">✓</span><span>Market-wise &amp; historical prices</span></li>
+                <li><span class="feature-check">✓</span><span>Govt. schemes &amp; subsidies</span></li>
+                <li><span class="feature-check">✓</span><span>Farmer buy &amp; sell marketplace</span></li>
+                <li><span class="feature-check">✓</span><span>Seller registration &amp; listings</span></li>
+                <li><span class="feature-check">✓</span><span>Gujarati, Hindi &amp; English UI</span></li>
+              </ul>
+
+              <div class="tech-row">
+                <span class="tech-pill">Flutter</span>
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Express.js</span>
+                <span class="tech-pill">SQLite</span>
+                <span class="tech-pill">Firebase Auth</span>
+                <span class="tech-pill">REST APIs</span>
+              </div>
+
+              <div class="featured-actions">
+                <a href="https://mykhedut.in/" target="_blank" rel="noopener noreferrer" class="btn btn-khedut">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Visit Website
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.kisshan.gujarat.kisshan_app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/></svg>
+                  Google Play (In Review)
+                </a>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="openProjectModal('khedut')">Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- GROUP 2: FULL-STACK WEB SYSTEMS -->
+      <div class="project-group" data-group="web">
+        <div class="group-subhead">
+          <h3>Full-Stack Web Systems</h3>
+          <span>Browser-framed previews · Click any card for full case study</span>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 01: Booking System -->
+          <article class="project-card spotlight reveal" data-open-modal="booking" role="button" tabindex="0" aria-label="View Booking System case study">
+            <div class="project-stage stage-travel">
+              <div class="browser-window">
+                <div class="browser-bar">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-slug">explore-tour / booking-platform</span>
+                  <span class="browser-shot-count">4 screens</span>
+                </div>
+                <div class="browser-viewport">
+                  <img src="img/P1-1.png" alt="Booking System travel hero preview" loading="lazy">
                 </div>
               </div>
             </div>
 
-            <div class="visual-note">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <path d="m21 15-5-5L5 21"></path>
-              </svg>
-              UI preview · App screenshots coming soon
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="badge badge-web">Travel Platform</span>
+                <span class="project-index">01 / WEB</span>
+              </div>
+              <h3>Booking System</h3>
+              <p>
+                Travel discovery and booking platform inspired by MakeMyTrip for exploring
+                destinations, browsing deals, and managing tour packages.
+              </p>
+              <ul class="project-highlights">
+                <li>Destination showcase with pricing &amp; quick stats</li>
+                <li>Deals, packages &amp; reservation flow</li>
+                <li>Responsive multi-page travel interface</li>
+              </ul>
+              <div class="tech-row">
+                <span class="tech-pill">HTML / CSS</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">PHP</span>
+                <span class="tech-pill">Responsive UI</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-action-text">View Case Study &amp; Gallery</span>
+                <span class="project-arrow">↗</span>
+              </div>
             </div>
-          </div>
+          </article>
 
-          <div class="featured-body">
-            <div class="featured-badges">
-              <span class="badge badge-org">Invention Hill</span>
-              <span class="badge badge-live"><span class="badge-dot"></span>Web Live</span>
-              <span class="badge badge-review"><span class="badge-dot"></span>Play Store In Review</span>
-            </div>
-
-            <div>
-              <h3 class="featured-title">Khedut Mitra</h3>
-              <div class="featured-subtitle">Digital Agriculture Platform · Your Farming Companion</div>
-            </div>
-
-            <p class="featured-desc">
-              Built to empower Indian farmers with daily APMC &amp; mandi market rates,
-              historical price data, agricultural government schemes, and a dedicated
-              farmer marketplace — accessible in Gujarati, Hindi, and English.
-            </p>
-
-            <ul class="feature-list">
-              <li>
-                <span class="feature-check">✓</span>
-                <span>APMC &amp; mandi crop market rates</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Market-wise &amp; historical prices</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Govt. schemes &amp; subsidies</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Farmer buy &amp; sell marketplace</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Seller registration &amp; listings</span>
-              </li>
-              <li>
-                <span class="feature-check">✓</span>
-                <span>Gujarati, Hindi &amp; English UI</span>
-              </li>
-            </ul>
-
-            <div class="tech-row">
-              <span class="tech-pill">Flutter</span>
-              <span class="tech-pill">Node.js</span>
-              <span class="tech-pill">Express.js</span>
-              <span class="tech-pill">SQLite</span>
-              <span class="tech-pill">Firebase Auth</span>
-              <span class="tech-pill">REST APIs</span>
+          <!-- 02: Restaurant POS -->
+          <article class="project-card spotlight reveal" data-open-modal="pos" role="button" tabindex="0" aria-label="View Restaurant POS and Billing System case study">
+            <div class="project-stage stage-pos">
+              <div class="browser-window">
+                <div class="browser-bar">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-slug">restaurant-pos / tables &amp; orders</span>
+                  <span class="browser-shot-count">6 screens</span>
+                </div>
+                <div class="browser-viewport">
+                  <img src="img/P2-2.png" alt="Restaurant POS live tables and parcel orders dashboard" loading="lazy">
+                </div>
+              </div>
             </div>
 
-            <div class="featured-actions">
-              <a href="https://mykhedut.in/" target="_blank" rel="noopener noreferrer" class="btn btn-khedut">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M2 12h20"></path>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
-                  </path>
-                </svg>
-                Visit Website
-              </a>
-
-              <a href="https://play.google.com/store/apps/details?id=com.kisshan.gujarat.kisshan_app" target="_blank"
-                rel="noopener noreferrer" class="btn btn-secondary">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z" />
-                </svg>
-                Google Play (In Review)
-              </a>
-
-              <button class="btn btn-secondary btn-sm" onclick="openFeaturedModal('khedut')">
-                Details
-              </button>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="badge badge-live">POS &amp; Payments</span>
+                <span class="project-index">02 / WEB</span>
+              </div>
+              <h3>Restaurant POS &amp; Billing System</h3>
+              <p>
+                Complete restaurant billing and order management suite with live dine-in
+                tables, parcel tracking, kitchen order display, and UPI collection.
+              </p>
+              <ul class="project-highlights">
+                <li>Live dine-in table status (Table 1–15) &amp; parcel orders</li>
+                <li>Kitchen order display, menu &amp; active order queue</li>
+                <li>Sales summary reports &amp; UPI payment support</li>
+              </ul>
+              <div class="tech-row">
+                <span class="tech-pill">PHP</span>
+                <span class="tech-pill">MySQL</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">UPI Billing</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-action-text">View Case Study &amp; Gallery</span>
+                <span class="project-arrow">↗</span>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
+          <!-- 03: Attendance & Payroll -->
+          <article class="project-card spotlight reveal" data-open-modal="payroll" role="button" tabindex="0" aria-label="View Attendance and Employee Payroll System case study">
+            <div class="project-stage stage-hr">
+              <div class="browser-window">
+                <div class="browser-bar">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-slug">payroll-hr / employee-management</span>
+                  <span class="browser-shot-count">7 screens</span>
+                </div>
+                <div class="browser-viewport">
+                  <img src="img/P3-3.png" alt="Attendance and Employee Payroll management dashboard" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="badge badge-org">HR &amp; Operations</span>
+                <span class="project-index">03 / WEB</span>
+              </div>
+              <h3>Attendance &amp; Employee Payroll</h3>
+              <p>
+                Staff attendance and salary management system with unique QR code passes,
+                camera scan check-in/exit, employee records, and salary reporting.
+              </p>
+              <ul class="project-highlights">
+                <li>Auto-generated QR codes &amp; camera attendance scan</li>
+                <li>Present/exit tracking with employee code directory</li>
+                <li>Per-day salary setup &amp; payroll report views</li>
+              </ul>
+              <div class="tech-row">
+                <span class="tech-pill">PHP</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">QR Scanner</span>
+                <span class="tech-pill">Payroll UI</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-action-text">View Case Study &amp; Gallery</span>
+                <span class="project-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: Dynamic Invoice System -->
+          <article class="project-card spotlight reveal" data-open-modal="invoice" role="button" tabindex="0" aria-label="View Dynamic Invoice System case study">
+            <div class="project-stage stage-invoice">
+              <div class="browser-window">
+                <div class="browser-bar">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-slug">invoice-builder / sales-export</span>
+                  <span class="browser-shot-count">3 screens</span>
+                </div>
+                <div class="browser-viewport doc-fit">
+                  <img src="img/P4-3.png" alt="Dynamic Invoice System clean invoice generator template" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="badge badge-review">Billing Automation</span>
+                <span class="project-index">04 / WEB</span>
+              </div>
+              <h3>Dynamic Invoice System</h3>
+              <p>
+                Clean invoice builder and sales reporting tool for adding line items,
+                calculating taxes &amp; totals automatically, and exporting PDF/Excel reports.
+              </p>
+              <ul class="project-highlights">
+                <li>Dynamic line items with automatic subtotal &amp; tax</li>
+                <li>Sales summary panel with date-range filtering</li>
+                <li>One-click PDF &amp; Excel record exports</li>
+              </ul>
+              <div class="tech-row">
+                <span class="tech-pill">HTML / CSS</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">PHP</span>
+                <span class="tech-pill">PDF / Excel</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-action-text">View Case Study &amp; Gallery</span>
+                <span class="project-arrow">↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -2735,7 +2147,7 @@ r pp<!DOCTYPE html>
         </p>
 
         <div class="skill-groups">
-          <div class="skill-group">
+          <div class="skill-group spotlight">
             <div class="skill-group-title">Mobile &amp; Cross-Platform</div>
             <div class="skills">
               <span class="skill">Kotlin</span>
@@ -2745,7 +2157,7 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="skill-group">
+          <div class="skill-group spotlight">
             <div class="skill-group-title">Frontend &amp; Design</div>
             <div class="skills">
               <span class="skill">React.js</span>
@@ -2756,7 +2168,7 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="skill-group">
+          <div class="skill-group spotlight">
             <div class="skill-group-title">Backend &amp; APIs</div>
             <div class="skills">
               <span class="skill">Node.js</span>
@@ -2767,7 +2179,7 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="skill-group">
+          <div class="skill-group spotlight">
             <div class="skill-group-title">Database &amp; Delivery</div>
             <div class="skills">
               <span class="skill">MongoDB</span>
@@ -2797,12 +2209,9 @@ r pp<!DOCTYPE html>
         </div>
 
         <div class="exp-grid">
-          <div class="exp-item">
+          <div class="exp-item spotlight">
             <div class="exp-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
             <div>
               <h4>Full-Stack Development</h4>
@@ -2810,12 +2219,9 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="exp-item">
+          <div class="exp-item spotlight">
             <div class="exp-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="6" y="2" width="12" height="20" rx="2"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             </div>
             <div>
               <h4>Android &amp; Cross-Platform</h4>
@@ -2823,12 +2229,9 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="exp-item">
+          <div class="exp-item spotlight">
             <div class="exp-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="8" rx="2"></rect>
-                <rect x="2" y="13" width="20" height="8" rx="2"></rect>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/></svg>
             </div>
             <div>
               <h4>Backend API Architecture</h4>
@@ -2836,13 +2239,9 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="exp-item">
+          <div class="exp-item spotlight">
             <div class="exp-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </div>
             <div>
               <h4>Database Design</h4>
@@ -2850,13 +2249,9 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="exp-item">
+          <div class="exp-item spotlight">
             <div class="exp-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 3h18v18H3z"></path>
-                <path d="M3 9h18"></path>
-                <path d="M9 21V9"></path>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
             </div>
             <div>
               <h4>Business &amp; Management Systems</h4>
@@ -2864,13 +2259,9 @@ r pp<!DOCTYPE html>
             </div>
           </div>
 
-          <div class="exp-item">
+          <div class="exp-item spotlight">
             <div class="exp-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2 2 7l10 5 10-5-10-5z"></path>
-                <path d="m2 17 10 5 10-5"></path>
-                <path d="m2 12 10 5 10-5"></path>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
             </div>
             <div>
               <h4>UI/UX &amp; Production Ops</h4>
@@ -2878,116 +2269,6 @@ r pp<!DOCTYPE html>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================
-       MORE PROJECTS (GALLERY)
-  ======================================================== -->
-  <section id="work" class="section-divider">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-label">Selected Systems</div>
-          <h2 class="section-title">More projects I've built.</h2>
-        </div>
-        <p class="section-description">
-          Real-world web systems designed to solve practical business, billing,
-          and management problems. Click any project to browse screenshots.
-        </p>
-      </div>
-
-      <div class="projects-grid">
-
-        <!-- PROJECT 1 -->
-        <article class="project reveal" data-project="0" role="button" tabindex="0"
-          aria-label="Open Booking System gallery">
-          <div class="project-image">
-            <img src="img/P1-1.png" alt="Booking System preview" loading="lazy">
-            <span class="project-number">01</span>
-            <span class="project-shot-count">4 Screenshots</span>
-          </div>
-          <div class="project-content">
-            <div class="project-tag">Travel Platform</div>
-            <h3>Booking System</h3>
-            <p>
-              A complete travel booking platform inspired by MakeMyTrip, designed
-              for searching, booking, and managing travel services.
-            </p>
-            <div class="project-foot">
-              <span>View Gallery</span>
-              <span class="project-arrow">↗</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 2 -->
-        <article class="project reveal" data-project="1" role="button" tabindex="0"
-          aria-label="Open Restaurant POS and Billing System gallery">
-          <div class="project-image">
-            <img src="img/P2-1.png" alt="Restaurant POS and Billing System preview" loading="lazy">
-            <span class="project-number">02</span>
-            <span class="project-shot-count">6 Screenshots</span>
-          </div>
-          <div class="project-content">
-            <div class="project-tag">POS &amp; Payments</div>
-            <h3>Restaurant POS &amp; Billing System</h3>
-            <p>
-              Restaurant POS and billing system with streamlined order handling,
-              payment processing, and UPI collection.
-            </p>
-            <div class="project-foot">
-              <span>View Gallery</span>
-              <span class="project-arrow">↗</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 3 -->
-        <article class="project reveal" data-project="2" role="button" tabindex="0"
-          aria-label="Open Attendance and Employee Payroll System gallery">
-          <div class="project-image">
-            <img src="img/P3-1.png" alt="Attendance and Employee Payroll System preview" loading="lazy">
-            <span class="project-number">03</span>
-            <span class="project-shot-count">7 Screenshots</span>
-          </div>
-          <div class="project-content">
-            <div class="project-tag">HR &amp; Operations</div>
-            <h3>Attendance &amp; Employee Payroll System</h3>
-            <p>
-              Employee attendance tracking combined with automated payroll
-              processing and salary management.
-            </p>
-            <div class="project-foot">
-              <span>View Gallery</span>
-              <span class="project-arrow">↗</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 4 -->
-        <article class="project reveal" data-project="3" role="button" tabindex="0"
-          aria-label="Open Dynamic Invoice System gallery">
-          <div class="project-image">
-            <img src="img/P4-3.png" alt="Dynamic Invoice System preview" loading="lazy">
-            <span class="project-number">04</span>
-            <span class="project-shot-count">3 Screenshots</span>
-          </div>
-          <div class="project-content">
-            <div class="project-tag">Billing Automation</div>
-            <h3>Dynamic Invoice System</h3>
-            <p>
-              Dynamic invoice generation system for creating, customizing,
-              and managing professional business invoices.
-            </p>
-            <div class="project-foot">
-              <span>View Gallery</span>
-              <span class="project-arrow">↗</span>
-            </div>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
@@ -3006,58 +2287,35 @@ r pp<!DOCTYPE html>
       </div>
 
       <div class="blog-grid">
-        <article class="blog-card reveal">
+        <article class="blog-card spotlight reveal">
           <div class="blog-number">01 / DEVELOPMENT</div>
           <h3>Build Crazy Websites</h3>
-          <p>
-            Learn how to create bold and modern websites with smooth animations,
-            clean interactions, and strong visual hierarchy.
-          </p>
+          <p>Creating bold, modern websites with smooth animations, clean interactions, and strong visual hierarchy.</p>
         </article>
-
-        <article class="blog-card reveal">
+        <article class="blog-card spotlight reveal">
           <div class="blog-number">02 / JAVASCRIPT</div>
           <h3>Top 5 JavaScript Tricks</h3>
-          <p>
-            Practical JavaScript patterns for creating faster, cleaner, and more
-            interactive web experiences.
-          </p>
+          <p>Practical JavaScript patterns for building faster, cleaner, and more interactive web experiences.</p>
         </article>
-
-        <article class="blog-card reveal">
+        <article class="blog-card spotlight reveal">
           <div class="blog-number">03 / CSS</div>
           <h3>CSS Animations</h3>
-          <p>
-            Modern CSS motion techniques that make product interfaces feel crisp,
-            responsive, and alive.
-          </p>
+          <p>Modern CSS motion techniques that make product interfaces feel crisp, responsive, and alive.</p>
         </article>
-
-        <article class="blog-card reveal">
+        <article class="blog-card spotlight reveal">
           <div class="blog-number">04 / DESIGN</div>
           <h3>Responsive Design Tips</h3>
-          <p>
-            Practical layout strategies so websites look balanced across phones,
-            tablets, and wide desktops.
-          </p>
+          <p>Practical layout strategies so websites stay balanced across phones, tablets, and desktops.</p>
         </article>
-
-        <article class="blog-card reveal">
+        <article class="blog-card spotlight reveal">
           <div class="blog-number">05 / UI UX</div>
           <h3>UI/UX Best Practices</h3>
-          <p>
-            Simple principles for creating interfaces that feel clean, intuitive,
-            and effortless to use.
-          </p>
+          <p>Simple principles for interfaces that feel clean, intuitive, and effortless to use.</p>
         </article>
-
-        <article class="blog-card reveal">
+        <article class="blog-card spotlight reveal">
           <div class="blog-number">06 / PERFORMANCE</div>
           <h3>Optimize Website Performance</h3>
-          <p>
-            Practical ways to cut loading time, trim bundle bloat, and improve
-            real-world user experience.
-          </p>
+          <p>Practical ways to cut loading time, trim bloat, and improve real-world user experience.</p>
         </article>
       </div>
     </div>
@@ -3078,51 +2336,27 @@ r pp<!DOCTYPE html>
 
         <div class="contact-links">
           <a href="tel:+916355961050" class="contact-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             +91 63559 61050
           </a>
-
           <a href="mailto:vasusejani123@gmail.com" class="contact-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             vasusejani123@gmail.com
           </a>
-
           <button type="button" class="contact-link" id="copyEmailBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="9" width="13" height="13" rx="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             Copy Email
           </button>
-
           <a href="https://wa.me/916355961050" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path
-                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             WhatsApp
           </a>
-
-          <a href="https://www.linkedin.com/in/vasu-sejani5354" target="_blank" rel="noopener noreferrer"
-            class="contact-link">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-            </svg>
+          <a href="https://www.linkedin.com/in/vasu-sejani5354" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             LinkedIn
           </a>
-
           <a href="https://github.com/vasu-5354" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
-            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
             GitHub
           </a>
         </div>
@@ -3136,7 +2370,6 @@ r pp<!DOCTYPE html>
   <footer>
     <div class="container footer-inner">
       <p>© 2026 Vasu Sejani. All rights reserved.</p>
-
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/vasu-sejani5354" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/vasu-5354" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -3147,12 +2380,11 @@ r pp<!DOCTYPE html>
   </footer>
 
   <!-- =======================================================
-       FEATURED PROJECT DETAIL MODAL
+       UNIFIED CASE STUDY MODAL
   ======================================================== -->
-  <div id="featuredModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true"
-    aria-labelledby="modalTitle">
+  <div id="projectModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
-      <button class="modal-close" type="button" onclick="closeFeaturedModal()" aria-label="Close modal">×</button>
+      <button class="modal-close" type="button" onclick="closeProjectModal()" aria-label="Close modal">×</button>
       <div id="modalBadges" class="featured-badges"></div>
       <h3 class="modal-title" id="modalTitle"></h3>
       <div class="modal-subtitle" id="modalSubtitle"></div>
@@ -3164,15 +2396,21 @@ r pp<!DOCTYPE html>
       <div class="modal-section-title">Technology Stack</div>
       <div class="tech-row" id="modalTech" style="margin-bottom: 22px;"></div>
 
-      <div class="modal-section-title">App Screenshots</div>
+      <div class="modal-section-title" id="modalGalleryTitle">Screenshots</div>
       <div id="modalGalleryContainer"></div>
 
-      <div class="modal-actions" id="modalActions"></div>
+      <div class="modal-actions">
+        <div class="modal-cta-group" id="modalActions"></div>
+        <div class="modal-nav-group">
+          <button class="btn btn-secondary btn-sm" type="button" id="modalPrevProj">← Prev</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="modalNextProj">Next →</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- =======================================================
-       LIGHTBOX (PROJECT GALLERIES)
+       LIGHTBOX
   ======================================================== -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close">×</button>
@@ -3191,17 +2429,15 @@ r pp<!DOCTYPE html>
        JAVASCRIPT
   ======================================================== -->
   <script>
-    /* -------------------------------------------------------
-       FEATURED PROJECTS DATA (Invention Hill)
-       To add real app photos later:
-       1. Place images inside img/ (e.g. img/vmt-1.png)
-       2. Add their paths into the `screenshots` array below.
-       Both the card preview and detail modal update automatically.
-    ------------------------------------------------------- */
-    const featuredProjects = {
+    /* Unified data for ALL 6 projects */
+    const projectOrder = ["vmt", "khedut", "booking", "pos", "payroll", "invoice"];
+
+    const allProjects = {
       vmt: {
         title: "VMT – VMT Templates",
         subtitle: "A Digital Marketing & Creative Design Platform",
+        orientation: "portrait",
+        btnClass: "btn-vmt",
         description:
           "VMT is a creative design and digital marketing application developed by Invention Hill that helps businesses, creators, and individuals create professional marketing content across Android, iOS, and the web.",
         badges: [
@@ -3219,23 +2455,13 @@ r pp<!DOCTYPE html>
           "Ready-made templates and design assets",
           "Android and iOS applications"
         ],
-        tech: [
-          "Kotlin",
-          "Compose Multiplatform",
-          "Swift",
-          "Flutter",
-          "TypeScript",
-          "Node.js",
-          "Express.js",
-          "REST APIs"
+        tech: ["Kotlin", "Compose Multiplatform", "Swift", "Flutter", "TypeScript", "Node.js", "Express.js", "REST APIs"],
+        links: [
+          { label: "Visit Website ↗", url: "https://vmtemplate.cloud/", cls: "btn-vmt" },
+          { label: "Google Play", url: "https://play.google.com/store/apps/details?id=ihill.vmt", cls: "btn-secondary" },
+          { label: "App Store", url: "https://apps.apple.com/in/app/vmt-poster-video-maker/id6847583055", cls: "btn-secondary" }
         ],
-        website: "https://vmtemplate.cloud/",
-        playStoreUrl: "https://play.google.com/store/apps/details?id=ihill.vmt",
-        playStoreLabel: "Get on Google Play",
-        iosStoreUrl: "https://apps.apple.com/in/app/vmt-poster-video-maker/id6847583055",
-        iosStoreNote: "",
-        btnClass: "btn-vmt",
-        previewIndices: [1, 0, 4], // Left, Center, Right phone frames
+        previewIndices: [1, 0, 4],
         screenshots: [
           { src: "img/vmt-1-posters.jpg", label: "Posters & Events" },
           { src: "img/vmt-2-home.jpg", label: "For You Home" },
@@ -3248,6 +2474,8 @@ r pp<!DOCTYPE html>
       khedut: {
         title: "Khedut Mitra – Digital Agriculture Platform",
         subtitle: "Your Digital Farming Companion",
+        orientation: "portrait",
+        btnClass: "btn-khedut",
         description:
           "Khedut Mitra is an agriculture platform developed by Invention Hill to help Indian farmers access APMC crop market information, government schemes, and marketplace opportunities through a single digital platform.",
         badges: [
@@ -3256,7 +2484,7 @@ r pp<!DOCTYPE html>
           { label: "Play Store In Review", cls: "badge-review", dot: true }
         ],
         features: [
-          "APMC and mandi crop market rates",
+          "APMC and mandi crop market rates (319+ APMCs)",
           "Market-wise crop price information",
           "Historical market price information",
           "Agricultural government schemes and subsidies",
@@ -3265,154 +2493,246 @@ r pp<!DOCTYPE html>
           "Gujarati, Hindi and English language support",
           "Mobile application and public web platform"
         ],
-        tech: [
-          "Flutter",
-          "Node.js",
-          "Express.js",
-          "SQLite",
-          "Firebase Authentication",
-          "REST APIs"
+        tech: ["Flutter", "Node.js", "Express.js", "SQLite", "Firebase Authentication", "REST APIs"],
+        links: [
+          { label: "Visit Website ↗", url: "https://mykhedut.in/", cls: "btn-khedut" },
+          { label: "Google Play (In Review)", url: "https://play.google.com/store/apps/details?id=com.kisshan.gujarat.kisshan_app", cls: "btn-secondary" }
         ],
-        website: "https://mykhedut.in/",
-        playStoreUrl: "https://play.google.com/store/apps/details?id=com.kisshan.gujarat.kisshan_app",
-        playStoreLabel: "Google Play (In Review)",
-        iosStoreUrl: "",
-        iosStoreNote: "",
-        btnClass: "btn-khedut",
-        previewIndices: [1, 0, 2], // Left, Center, Right phone frames
+        previewIndices: [1, 0, 2],
         screenshots: [
           { src: "img/khedut-1-home.jpg", label: "Home & Crops" },
           { src: "img/khedut-2-apmc.jpg", label: "APMC Directory" },
           { src: "img/khedut-3-schemes.jpg", label: "Sahay Yojana" },
           { src: "img/khedut-4-market.jpg", label: "Khedut Bazaar" }
         ]
+      },
+
+      booking: {
+        title: "Booking System",
+        subtitle: "Travel Discovery & Tour Reservation Platform",
+        orientation: "landscape",
+        btnClass: "btn-primary",
+        description:
+          "A travel booking platform inspired by MakeMyTrip, designed for showcasing destinations, travel deals, and tour packages with a responsive, visually engaging browsing experience.",
+        badges: [
+          { label: "Web System", cls: "badge-web" },
+          { label: "Travel & Booking", cls: "badge-org" }
+        ],
+        features: [
+          "Full-screen destination hero slider & stats",
+          "Explore Tour packages and travel deals",
+          "About, Deals, Packages & Contact navigation",
+          "Responsive layout for desktop and mobile"
+        ],
+        tech: ["HTML", "CSS", "JavaScript", "PHP", "Responsive Design"],
+        links: [],
+        screenshots: [
+          { src: "img/P1-1.png", label: "Destination Hero" },
+          { src: "img/P1-2.png", label: "Tour Showcase" },
+          { src: "img/P1-4.png", label: "Packages View" },
+          { src: "img/P1-5.png", label: "Booking Details" }
+        ]
+      },
+
+      pos: {
+        title: "Restaurant POS & Billing System",
+        subtitle: "Table Management, Kitchen Orders & UPI Billing",
+        orientation: "landscape",
+        btnClass: "btn-primary",
+        description:
+          "A full-featured restaurant POS and billing web application covering sign-in access, live dine-in table tracking, parcel orders, kitchen order display, menu management, and sales reporting with UPI payment support.",
+        badges: [
+          { label: "Web System", cls: "badge-web" },
+          { label: "POS & Payments", cls: "badge-live", dot: true }
+        ],
+        features: [
+          "Live table grid (Table 1–15) showing occupied & free status",
+          "Dedicated Parcel Orders queue (Parcel 101–105)",
+          "Active Orders sidebar with live totals & timestamps",
+          "Display Kitchen Orders & menu display pages",
+          "Item management & sales summary reporting",
+          "Digital billing and UPI collection support"
+        ],
+        tech: ["PHP", "MySQL", "JavaScript", "HTML / CSS", "UPI Billing"],
+        links: [],
+        screenshots: [
+          { src: "img/P2-2.png", label: "Tables & Active Orders" },
+          { src: "img/P2-1.png", label: "Staff Sign In" },
+          { src: "img/P2-3.png", label: "Order View" },
+          { src: "img/P2-4.png", label: "Item & Billing" },
+          { src: "img/P2-5.png", label: "Sales Panel" },
+          { src: "img/P2-6.png", label: "Receipt Preview" }
+        ]
+      },
+
+      payroll: {
+        title: "Attendance & Employee Payroll System",
+        subtitle: "QR Code Attendance Tracking & Salary Management",
+        orientation: "landscape",
+        btnClass: "btn-primary",
+        description:
+          "An employee management and payroll system featuring unique auto-generated QR codes for each employee, live camera QR scanning for check-in/exit, daily attendance logs, and salary calculation reports.",
+        badges: [
+          { label: "Web System", cls: "badge-web" },
+          { label: "HR & Operations", cls: "badge-org" }
+        ],
+        features: [
+          "Live camera QR code scanner for attendance",
+          "Today's attendance status panel",
+          "Employee management directory with codes & QR badges",
+          "Add New Employee form with photo & auto-generated QR",
+          "Mark Present / Mark Exit quick actions",
+          "Per-day salary setup & Salary Report module"
+        ],
+        tech: ["PHP", "JavaScript", "HTML / CSS", "QR Scanner", "Payroll Management"],
+        links: [],
+        screenshots: [
+          { src: "img/P3-3.png", label: "Employee Management" },
+          { src: "img/P3-1.png", label: "QR Attendance Scanner" },
+          { src: "img/P3-2.png", label: "Attendance View" },
+          { src: "img/P3-4.png", label: "Records View" },
+          { src: "img/P3-5.png", label: "Salary View" },
+          { src: "img/P3-6.png", label: "System View" },
+          { src: "img/P3-7.png", label: "Add Employee & QR" }
+        ]
+      },
+
+      invoice: {
+        title: "Dynamic Invoice System",
+        subtitle: "Invoice Generator & Sales Export Dashboard",
+        orientation: "landscape",
+        btnClass: "btn-primary",
+        description:
+          "A practical billing automation system for creating clean professional invoices with dynamic line items, automatic subtotal and tax math, plus a date-filtered sales panel with PDF and Excel export.",
+        badges: [
+          { label: "Web System", cls: "badge-web" },
+          { label: "Billing Automation", cls: "badge-review", dot: true }
+        ],
+        features: [
+          "Clean invoice template with business & client details",
+          "Add / delete dynamic items with Qty, Rate & Amount",
+          "Automatic Subtotal, Sales Tax & Total calculation",
+          "Daily sales summary (Cash vs Online totals)",
+          "Date-range filter with Download Excel & Export PDF"
+        ],
+        tech: ["HTML / CSS", "JavaScript", "PHP", "PDF Export", "Excel Export"],
+        links: [],
+        screenshots: [
+          { src: "img/P4-3.png", label: "Invoice Builder" },
+          { src: "img/P4-1%20(1).png", label: "Sales Panel & Exports" },
+          { src: "img/P4-2.png", label: "Order Entry Form" }
+        ]
       }
     };
 
-    /* Auto-swap mockup visual with 3-phone real screenshot showcase */
-    Object.entries(featuredProjects).forEach(([key, proj]) => {
-      if (proj.screenshots && proj.screenshots.length > 0) {
-        const container = document.getElementById(`visual-${key}`);
-        if (!container) return;
-        const gridBg = container.querySelector(".visual-grid-bg");
-        container.removeAttribute("onclick");
-        container.innerHTML = "";
-        if (gridBg) container.appendChild(gridBg);
+    /* Render 3-phone real screenshot showcases for VMT & Khedut Mitra */
+    ["vmt", "khedut"].forEach(key => {
+      const proj = allProjects[key];
+      const container = document.getElementById(`visual-${key}`);
+      if (!container || !proj) return;
+      const gridBg = container.querySelector(".visual-grid-bg");
+      container.innerHTML = "";
+      if (gridBg) container.appendChild(gridBg);
 
-        const stage = document.createElement("div");
-        stage.className = "phones-showcase";
+      const stage = document.createElement("div");
+      stage.className = "phones-showcase";
+      const roles = ["phone-left", "phone-center", "phone-right"];
+      const srcs = proj.screenshots.map(s => s.src);
+      const labels = proj.screenshots.map(s => s.label);
 
-        const indices = proj.previewIndices || [1, 0, 2];
-        const roles = ["phone-left", "phone-center", "phone-right"];
-        const srcs = proj.screenshots.map(s => (typeof s === "string" ? s : s.src));
+      proj.previewIndices.forEach((shotIdx, pos) => {
+        const item = proj.screenshots[shotIdx];
+        if (!item) return;
+        const frame = document.createElement("div");
+        frame.className = `phone-frame ${roles[pos]}`;
+        frame.setAttribute("role", "button");
+        frame.setAttribute("tabindex", "0");
+        frame.setAttribute("aria-label", `View ${proj.title} — ${item.label}`);
 
-        indices.forEach((shotIdx, pos) => {
-          const item = proj.screenshots[shotIdx];
-          if (!item) return;
-          const src = typeof item === "string" ? item : item.src;
-          const label = typeof item === "string" ? `${proj.title} screenshot` : `${proj.title} — ${item.label}`;
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = `${proj.title} — ${item.label}`;
+        img.loading = "lazy";
+        frame.appendChild(img);
 
-          const frame = document.createElement("div");
-          frame.className = `phone-frame ${roles[pos]}`;
-          frame.setAttribute("role", "button");
-          frame.setAttribute("tabindex", "0");
-          frame.setAttribute("aria-label", `View ${label}`);
-
-          const img = document.createElement("img");
-          img.src = src;
-          img.alt = label;
-          img.loading = "lazy";
-          frame.appendChild(img);
-
-          const openShot = (e) => {
-            e.stopPropagation();
-            openCustomLightbox(proj.title, srcs, shotIdx, proj.screenshots.map(s => (typeof s === "string" ? "" : s.label)));
-          };
-          frame.addEventListener("click", openShot);
-          frame.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              openShot(e);
-            }
-          });
-          stage.appendChild(frame);
-        });
-
-        container.appendChild(stage);
-
-        const note = document.createElement("button");
-        note.type = "button";
-        note.className = "visual-note";
-        note.innerHTML = `
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <path d="m21 15-5-5L5 21"></path>
-          </svg>
-          View all ${proj.screenshots.length} app screens
-        `;
-        note.addEventListener("click", (e) => {
+        const open = (e) => {
           e.stopPropagation();
-          openCustomLightbox(proj.title, srcs, 0, proj.screenshots.map(s => (typeof s === "string" ? "" : s.label)));
+          openLightbox(proj.title, srcs, shotIdx, labels);
+        };
+        frame.addEventListener("click", open);
+        frame.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); }
         });
-        container.appendChild(note);
-      }
+        stage.appendChild(frame);
+      });
+      container.appendChild(stage);
+
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "visual-note";
+      pill.innerHTML = `
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <path d="m21 15-5-5L5 21"></path>
+        </svg>
+        View all ${proj.screenshots.length} app screens
+      `;
+      pill.addEventListener("click", e => {
+        e.stopPropagation();
+        openLightbox(proj.title, srcs, 0, labels);
+      });
+      container.appendChild(pill);
     });
 
-    /* -------------------------------------------------------
-       OTHER PROJECTS GALLERIES (Verified existing files)
-    ------------------------------------------------------- */
-    const projects = [
-      {
-        title: "Booking System",
-        images: [
-          "img/P1-1.png",
-          "img/P1-2.png",
-          "img/P1-4.png",
-          "img/P1-5.png"
-        ]
-      },
-      {
-        title: "Restaurant POS & Billing System",
-        images: [
-          "img/P2-1.png",
-          "img/P2-2.png",
-          "img/P2-3.png",
-          "img/P2-4.png",
-          "img/P2-5.png",
-          "img/P2-6.png"
-        ]
-      },
-      {
-        title: "Attendance & Employee Payroll System",
-        images: [
-          "img/P3-1.png",
-          "img/P3-2.png",
-          "img/P3-3.png",
-          "img/P3-4.png",
-          "img/P3-5.png",
-          "img/P3-6.png",
-          "img/P3-7.png"
-        ]
-      },
-      {
-        title: "Dynamic Invoice System",
-        images: [
-          "img/P4-1%20(1).png",
-          "img/P4-2.png",
-          "img/P4-3.png"
-        ]
-      }
-    ];
+    /* Project filter tabs */
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectGroups = document.querySelectorAll(".project-group");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        filterBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        projectGroups.forEach(group => {
+          const g = group.getAttribute("data-group");
+          group.classList.toggle("hidden", filter !== "all" && g !== filter);
+        });
+      });
+    });
 
-    /* -------------------------------------------------------
-       NAVBAR SCROLL & MOBILE MENU
-    ------------------------------------------------------- */
+    /* Web system card click → Case Study Modal */
+    document.querySelectorAll("[data-open-modal]").forEach(card => {
+      const open = () => openProjectModal(card.getAttribute("data-open-modal"));
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      });
+    });
+
+    /* Cursor spotlight tracking */
+    if (window.matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".spotlight").forEach(el => {
+        el.addEventListener("pointermove", e => {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    /* Scroll progress, navbar, mobile drawer */
+    const scrollProgress = document.getElementById("scrollProgress");
     const navbar = document.getElementById("navbar");
     const navToggle = document.getElementById("navToggle");
     const mobileMenu = document.getElementById("mobileMenu");
 
     window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct}%`;
       navbar.classList.toggle("scrolled", window.scrollY > 24);
     }, { passive: true });
 
@@ -3420,31 +2740,26 @@ r pp<!DOCTYPE html>
       const open = mobileMenu.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", String(open));
     });
-
-    mobileMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
+    mobileMenu.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
         mobileMenu.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
       });
     });
 
-    /* Active nav link highlight */
+    /* Active nav highlight */
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".nav-links a");
-
-    const navObserver = new IntersectionObserver((entries) => {
+    const navObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const id = entry.target.getAttribute("id");
-        navLinks.forEach(a => {
-          a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
-        });
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
-
     sections.forEach(sec => navObserver.observe(sec));
 
-    /* Scroll reveal */
+    /* Scroll reveal (also marks elements already above viewport) */
     const revealEls = document.querySelectorAll(".reveal");
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
@@ -3452,114 +2767,96 @@ r pp<!DOCTYPE html>
         entry.target.classList.add("in-view");
         obs.unobserve(entry.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.04, rootMargin: "0px 0px -20px 0px" });
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.98) {
+        el.classList.add("in-view");
+      } else {
+        revealObserver.observe(el);
+      }
+    });
 
-    revealEls.forEach(el => revealObserver.observe(el));
+    /* Unified Case Study Modal */
+    const projectModal = document.getElementById("projectModal");
+    let currentModalKey = "vmt";
 
-    /* -------------------------------------------------------
-       FEATURED MODAL
-    ------------------------------------------------------- */
-    const featuredModal = document.getElementById("featuredModal");
-
-    function openFeaturedModal(key) {
-      const proj = featuredProjects[key];
+    function openProjectModal(key) {
+      const proj = allProjects[key];
       if (!proj) return;
+      currentModalKey = key;
 
-      const badgesEl = document.getElementById("modalBadges");
-      badgesEl.innerHTML = proj.badges.map(b =>
-        `<span class="badge ${b.cls}">${b.dot ? '<span class="badge-dot"></span>' : ''}${b.label}</span>`
-      ).join("");
+      document.getElementById("modalBadges").innerHTML = proj.badges
+        .map(b => `<span class="badge ${b.cls}">${b.dot ? '<span class="badge-dot"></span>' : ''}${b.label}</span>`)
+        .join("");
 
       document.getElementById("modalTitle").textContent = proj.title;
       document.getElementById("modalSubtitle").textContent = proj.subtitle;
       document.getElementById("modalDesc").textContent = proj.description;
+      document.getElementById("modalFeatures").innerHTML = proj.features.map(f => `<li>${f}</li>`).join("");
+      document.getElementById("modalTech").innerHTML = proj.tech.map(t => `<span class="tech-pill">${t}</span>`).join("");
 
-      document.getElementById("modalFeatures").innerHTML = proj.features
-        .map(f => `<li>${f}</li>`).join("");
-
-      document.getElementById("modalTech").innerHTML = proj.tech
-        .map(t => `<span class="tech-pill">${t}</span>`).join("");
-
+      document.getElementById("modalGalleryTitle").textContent = `Screenshots (${proj.screenshots.length})`;
       const galleryEl = document.getElementById("modalGalleryContainer");
-      if (proj.screenshots && proj.screenshots.length > 0) {
-        const grid = document.createElement("div");
-        grid.className = "modal-gallery-grid";
-        const srcs = proj.screenshots.map(s => (typeof s === "string" ? s : s.src));
-        const labels = proj.screenshots.map(s => (typeof s === "string" ? "" : s.label));
-        proj.screenshots.forEach((item, i) => {
-          const src = typeof item === "string" ? item : item.src;
-          const label = typeof item === "string" ? `Screen ${i + 1}` : item.label;
-          const wrap = document.createElement("div");
-          wrap.className = "modal-shot";
-          const img = document.createElement("img");
-          img.src = src;
-          img.alt = `${proj.title} — ${label}`;
-          const cap = document.createElement("span");
-          cap.textContent = label;
-          wrap.appendChild(img);
-          wrap.appendChild(cap);
-          wrap.addEventListener("click", () => {
-            openCustomLightbox(proj.title, srcs, i, labels);
-          });
-          grid.appendChild(wrap);
-        });
-        galleryEl.innerHTML = "";
-        galleryEl.appendChild(grid);
-      } else {
-        galleryEl.innerHTML = `<div class="modal-gallery-note">App screenshots for <strong>${proj.title}</strong> are being prepared and will be added here shortly.</div>`;
-      }
+      const grid = document.createElement("div");
+      grid.className = `modal-gallery-grid ${proj.orientation}`;
+      const srcs = proj.screenshots.map(s => s.src);
+      const labels = proj.screenshots.map(s => s.label);
+
+      proj.screenshots.forEach((item, i) => {
+        const wrap = document.createElement("div");
+        wrap.className = "modal-shot";
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = `${proj.title} — ${item.label}`;
+        const cap = document.createElement("span");
+        cap.textContent = item.label;
+        wrap.appendChild(img);
+        wrap.appendChild(cap);
+        wrap.addEventListener("click", () => openLightbox(proj.title, srcs, i, labels));
+        grid.appendChild(wrap);
+      });
+      galleryEl.innerHTML = "";
+      galleryEl.appendChild(grid);
 
       const actionsEl = document.getElementById("modalActions");
-      let actionsHtml = `
-        <a href="${proj.website}" target="_blank" rel="noopener noreferrer" class="btn ${proj.btnClass}">
-          Visit Website ↗
-        </a>
-        <a href="${proj.playStoreUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          ${proj.playStoreLabel}
-        </a>
-      `;
-      if (proj.iosStoreUrl) {
-        actionsHtml += `
-          <a href="${proj.iosStoreUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            App Store (iOS)
-          </a>
+      if (proj.links && proj.links.length > 0) {
+        actionsEl.innerHTML = proj.links
+          .map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn ${l.cls} btn-sm">${l.label}</a>`)
+          .join("");
+      } else {
+        actionsEl.innerHTML = `
+          <button type="button" class="btn btn-primary btn-sm" id="modalOpenFullGallery">Open Full Gallery</button>
+          <a href="#contact" class="btn btn-secondary btn-sm" onclick="closeProjectModal()">Ask About Similar Build</a>
         `;
-      } else if (proj.iosStoreNote) {
-        actionsHtml += `<span class="store-note">${proj.iosStoreNote}</span>`;
+        document.getElementById("modalOpenFullGallery").addEventListener("click", () => {
+          openLightbox(proj.title, srcs, 0, labels);
+        });
       }
-      actionsEl.innerHTML = actionsHtml;
 
-      featuredModal.classList.add("active");
-      featuredModal.setAttribute("aria-hidden", "false");
+      projectModal.classList.add("active");
+      projectModal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      projectModal.querySelector(".modal-dialog").scrollTop = 0;
     }
 
-    function closeFeaturedModal() {
-      featuredModal.classList.remove("active");
-      featuredModal.setAttribute("aria-hidden", "true");
-      if (!lightbox.classList.contains("active")) {
-        document.body.style.overflow = "";
-      }
+    function closeProjectModal() {
+      projectModal.classList.remove("active");
+      projectModal.setAttribute("aria-hidden", "true");
+      if (!lightbox.classList.contains("active")) document.body.style.overflow = "";
     }
 
-    featuredModal.addEventListener("click", (e) => {
-      if (e.target === featuredModal) closeFeaturedModal();
-    });
+    function stepModalProject(delta) {
+      const idx = projectOrder.indexOf(currentModalKey);
+      const nextIdx = (idx + delta + projectOrder.length) % projectOrder.length;
+      openProjectModal(projectOrder[nextIdx]);
+    }
 
-    /* Keyboard support for featured visual cards */
-    document.querySelectorAll(".featured-visual").forEach(el => {
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          const key = el.closest("[data-featured]").getAttribute("data-featured");
-          openFeaturedModal(key);
-        }
-      });
-    });
+    document.getElementById("modalPrevProj").addEventListener("click", () => stepModalProject(-1));
+    document.getElementById("modalNextProj").addEventListener("click", () => stepModalProject(1));
+    projectModal.addEventListener("click", e => { if (e.target === projectModal) closeProjectModal(); });
 
-    /* -------------------------------------------------------
-       LIGHTBOX
-    ------------------------------------------------------- */
+    /* Full-screen Lightbox */
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxTitle = document.getElementById("lightbox-title");
@@ -3573,12 +2870,12 @@ r pp<!DOCTYPE html>
     function renderSlide() {
       const label = activeLabels[currentSlideIndex];
       lightboxImg.src = activeSlides[currentSlideIndex];
-      lightboxImg.alt = label ? `${activeTitle} — ${label}` : `${activeTitle} preview ${currentSlideIndex + 1}`;
+      lightboxImg.alt = label ? `${activeTitle} — ${label}` : activeTitle;
       lightboxTitle.textContent = label ? `${activeTitle} · ${label}` : activeTitle;
       lightboxCounter.textContent = `${currentSlideIndex + 1} / ${activeSlides.length}`;
     }
 
-    function openCustomLightbox(title, slides, startIndex = 0, labels = []) {
+    function openLightbox(title, slides, startIndex = 0, labels = []) {
       activeTitle = title;
       activeSlides = slides;
       activeLabels = labels;
@@ -3589,18 +2886,10 @@ r pp<!DOCTYPE html>
       document.body.style.overflow = "hidden";
     }
 
-    function openLightbox(projectIndex) {
-      const proj = projects[projectIndex];
-      if (!proj) return;
-      openCustomLightbox(proj.title, proj.images, 0);
-    }
-
     function closeLightbox() {
       lightbox.classList.remove("active");
       lightbox.setAttribute("aria-hidden", "true");
-      if (!featuredModal.classList.contains("active")) {
-        document.body.style.overflow = "";
-      }
+      if (!projectModal.classList.contains("active")) document.body.style.overflow = "";
     }
 
     function changeSlide(step) {
@@ -3609,51 +2898,30 @@ r pp<!DOCTYPE html>
       renderSlide();
     }
 
-    document.querySelectorAll(".project").forEach(card => {
-      const open = () => openLightbox(Number(card.getAttribute("data-project")));
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
-      });
-    });
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
 
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    /* Touch swipe for lightbox */
     let touchStartX = 0;
-    lightbox.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    lightbox.addEventListener("touchend", (e) => {
+    lightbox.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lightbox.addEventListener("touchend", e => {
       const delta = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(delta) > 45) {
-        changeSlide(delta < 0 ? 1 : -1);
-      }
+      if (Math.abs(delta) > 45) changeSlide(delta < 0 ? 1 : -1);
     }, { passive: true });
 
-    /* Global keyboard controls */
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", e => {
       if (lightbox.classList.contains("active")) {
         if (e.key === "Escape") closeLightbox();
         if (e.key === "ArrowLeft") changeSlide(-1);
         if (e.key === "ArrowRight") changeSlide(1);
-      } else if (featuredModal.classList.contains("active")) {
-        if (e.key === "Escape") closeFeaturedModal();
+      } else if (projectModal.classList.contains("active")) {
+        if (e.key === "Escape") closeProjectModal();
+        if (e.key === "ArrowLeft") stepModalProject(-1);
+        if (e.key === "ArrowRight") stepModalProject(1);
       }
     });
 
-    /* -------------------------------------------------------
-       COPY EMAIL + TOAST
-    ------------------------------------------------------- */
+    /* Copy Email Toast */
     const toast = document.getElementById("toast");
     let toastTimer = null;
-
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
@@ -3672,5 +2940,4 @@ r pp<!DOCTYPE html>
     });
   </script>
 </body>
-
 </html>
