@@ -8,12 +8,12 @@
 
   <meta
     name="description"
-    content="Vasu Sejani — Full-stack and cross-platform developer building web, Android, and iOS products including VMT Templates, Khedut Mitra, POS, payroll, and booking systems."
+    content="Vasu Sejani — Full-stack and cross-platform developer building web, Android, and iOS products including VMT Templates, Khedut Mitra, WANG POS, payroll, and booking systems."
   >
   <meta property="og:title" content="Vasu Sejani | Full-Stack &amp; Cross-Platform Developer">
   <meta
     property="og:description"
-    content="Portfolio featuring VMT Templates, Khedut Mitra, and full-stack business web systems."
+    content="Portfolio featuring VMT Templates, Khedut Mitra, WANG POS, and full-stack business web systems."
   >
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#06070a">
@@ -296,6 +296,13 @@
       box-shadow: 0 12px 28px rgba(16, 185, 129, 0.28);
     }
     .btn-khedut:hover { box-shadow: 0 16px 36px rgba(16, 185, 129, 0.38); }
+
+    .btn-wang {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.30);
+    }
+    .btn-wang:hover { box-shadow: 0 16px 36px rgba(249, 115, 22, 0.40); }
 
     .btn-sm { padding: 9px 13px; font-size: 0.8rem; }
 
@@ -761,6 +768,7 @@
 
     .featured-card.theme-vmt:hover { border-color: rgba(192, 132, 252, 0.44); }
     .featured-card.theme-khedut:hover { border-color: rgba(52, 211, 153, 0.44); }
+    .featured-card.theme-wang:hover { border-color: rgba(251, 146, 60, 0.46); }
 
     .featured-card.reverse .featured-visual { order: 2; }
     .featured-card.reverse .featured-body { order: 1; }
@@ -787,6 +795,13 @@
         radial-gradient(circle at 20% 22%, rgba(251, 191, 36, 0.20), transparent 44%),
         radial-gradient(circle at 82% 76%, rgba(16, 185, 129, 0.36), transparent 50%),
         linear-gradient(145deg, #0b1f1a, #0c1418);
+    }
+
+    .theme-wang .featured-visual {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(249, 115, 22, 0.32), transparent 46%),
+        radial-gradient(circle at 84% 78%, rgba(56, 189, 248, 0.22), transparent 48%),
+        linear-gradient(145deg, #1f1410, #0e131e);
     }
 
     .visual-grid-bg {
@@ -890,6 +905,7 @@
     .featured-subtitle { font-size: 0.9rem; font-weight: 600; margin-top: 5px; }
     .theme-vmt .featured-subtitle { color: #e879f9; }
     .theme-khedut .featured-subtitle { color: #34d399; }
+    .theme-wang .featured-subtitle { color: #fb923c; }
 
     .featured-desc { color: var(--text-muted); font-size: 0.94rem; line-height: 1.7; }
 
@@ -923,6 +939,7 @@
 
     .theme-vmt .feature-check { background: rgba(192, 132, 252, 0.16); color: #e879f9; }
     .theme-khedut .feature-check { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+    .theme-wang .feature-check { background: rgba(251, 146, 60, 0.18); color: #fb923c; }
 
     .featured-actions {
       display: flex;
@@ -1715,8 +1732,8 @@
 
         <p class="hero-text">
           I design and build production mobile apps, web platforms, and business
-          management systems. From flagship products like <strong>VMT Templates</strong>
-          and <strong>Khedut Mitra</strong> to custom POS, payroll, and booking platforms,
+          management systems. From flagship products like <strong>VMT Templates</strong>,
+          <strong>Khedut Mitra</strong>, and <strong>WANG POS</strong> to custom web systems,
           I focus on clean UI and reliable engineering.
         </p>
 
@@ -1734,15 +1751,16 @@
           <span class="hero-quick-label">Live:</span>
           <a href="https://vmtemplate.cloud/" target="_blank" rel="noopener noreferrer" class="quick-pill">VMT Templates ↗</a>
           <a href="https://mykhedut.in/" target="_blank" rel="noopener noreferrer" class="quick-pill">Khedut Mitra ↗</a>
+          <a href="https://wangpos.in/" target="_blank" rel="noopener noreferrer" class="quick-pill">WANG POS ↗</a>
         </div>
 
         <div class="hero-stats">
           <div>
-            <div class="stat-value">6</div>
+            <div class="stat-value">7</div>
             <div class="stat-label">Complete Projects</div>
           </div>
           <div>
-            <div class="stat-value">2</div>
+            <div class="stat-value">3</div>
             <div class="stat-label">Flagship Apps</div>
           </div>
           <div>
@@ -1787,7 +1805,7 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-label">Selected Work · 6 Case Studies</div>
+          <div class="section-label">Selected Work · 7 Case Studies</div>
           <h2 class="section-title">Projects I've built.</h2>
         </div>
         <p class="section-description">
@@ -1800,10 +1818,10 @@
       <!-- Filter Tabs -->
       <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
         <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">
-          All Projects <span class="filter-count">6</span>
+          All Projects <span class="filter-count">7</span>
         </button>
         <button class="filter-btn" type="button" data-filter="mobile" role="tab" aria-selected="false">
-          Mobile Apps <span class="filter-count">2</span>
+          Mobile Apps <span class="filter-count">3</span>
         </button>
         <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">
           Web Systems <span class="filter-count">4</span>
@@ -1931,6 +1949,63 @@
                   Google Play (In Review)
                 </a>
                 <button class="btn btn-secondary btn-sm" type="button" onclick="openProjectModal('khedut')">Details</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- WANG POS -->
+          <article class="featured-card theme-wang spotlight reveal">
+            <div class="featured-visual" id="visual-wang">
+              <div class="visual-grid-bg"></div>
+            </div>
+
+            <div class="featured-body">
+              <div class="featured-badges">
+                <span class="badge badge-org">Invention Hill</span>
+                <span class="badge badge-live"><span class="badge-dot"></span>Android App &amp; Web</span>
+                <span class="badge badge-web">Multi-Tenant SaaS</span>
+              </div>
+
+              <div>
+                <h3 class="featured-title">WANG POS</h3>
+                <div class="featured-subtitle">Smart Restaurant. Smart Billing. Smart Business.</div>
+              </div>
+
+              <p class="featured-desc">
+                Smart restaurant management and billing SaaS featuring separate
+                <strong>Waiter POS</strong> and <strong>Owner Management Console</strong>
+                experiences — connecting orders, billing, KDS, live tables, sales analytics,
+                and staff workflows in one cloud platform.
+              </p>
+
+              <ul class="feature-list">
+                <li><span class="feature-check">✓</span><span>Smart billing &amp; order management</span></li>
+                <li><span class="feature-check">✓</span><span>Kitchen Display System (KDS)</span></li>
+                <li><span class="feature-check">✓</span><span>Waiter POS &amp; live table map</span></li>
+                <li><span class="feature-check">✓</span><span>Sales analytics, PDF &amp; Excel reports</span></li>
+                <li><span class="feature-check">✓</span><span>Menu, water orders &amp; staff tracking</span></li>
+                <li><span class="feature-check">✓</span><span>Cloud-based multi-tenant SaaS</span></li>
+              </ul>
+
+              <div class="tech-row">
+                <span class="tech-pill">Flutter</span>
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Express.js</span>
+                <span class="tech-pill">MySQL</span>
+                <span class="tech-pill">REST API</span>
+                <span class="tech-pill">Multi-Tenant SaaS</span>
+              </div>
+
+              <div class="featured-actions">
+                <a href="https://wangpos.in/" target="_blank" rel="noopener noreferrer" class="btn btn-wang">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Visit Website
+                </a>
+                <a href="https://play.google.com/store/search?q=WANG+POS&c=apps" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/></svg>
+                  Google Play
+                </a>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="openProjectModal('wang')">Details</button>
               </div>
             </div>
           </article>
@@ -2182,6 +2257,7 @@
           <div class="skill-group spotlight">
             <div class="skill-group-title">Database &amp; Delivery</div>
             <div class="skills">
+              <span class="skill">MySQL</span>
               <span class="skill">MongoDB</span>
               <span class="skill">SQLite</span>
               <span class="skill">Responsive Design</span>
@@ -2429,8 +2505,8 @@
        JAVASCRIPT
   ======================================================== -->
   <script>
-    /* Unified data for ALL 6 projects */
-    const projectOrder = ["vmt", "khedut", "booking", "pos", "payroll", "invoice"];
+    /* Unified data for ALL 7 projects */
+    const projectOrder = ["vmt", "khedut", "wang", "booking", "pos", "payroll", "invoice"];
 
     const allProjects = {
       vmt: {
@@ -2504,6 +2580,47 @@
           { src: "img/khedut-2-apmc.jpg", label: "APMC Directory" },
           { src: "img/khedut-3-schemes.jpg", label: "Sahay Yojana" },
           { src: "img/khedut-4-market.jpg", label: "Khedut Bazaar" }
+        ]
+      },
+
+      wang: {
+        title: "WANG POS – Restaurant Management & Billing",
+        subtitle: "Smart Restaurant. Smart Billing. Smart Business.",
+        orientation: "portrait",
+        btnClass: "btn-wang",
+        description:
+          "WANG POS is a cloud-based multi-tenant restaurant management and billing SaaS developed by Invention Hill. It provides dedicated Waiter POS and Owner Management Console workflows uniting orders, kitchen display (KDS), billing, analytics, and staff management in one platform.",
+        badges: [
+          { label: "Invention Hill", cls: "badge-org" },
+          { label: "Android App & Web", cls: "badge-live", dot: true },
+          { label: "Multi-Tenant SaaS", cls: "badge-web" }
+        ],
+        features: [
+          "Smart Billing — fast and easy restaurant order billing",
+          "Order Management — live status from pending to paid",
+          "Kitchen Display System (KDS) & chef coordination",
+          "Waiter POS mode for quick orders & table delivery",
+          "Live Dining Tables & Parcel Counter occupancy map",
+          "Sales Analytics with Cash, UPI, Card, Tax & PDF/Excel exports",
+          "Menu & Price Management with availability toggles",
+          "Water Orders, Staff Performance & Subscription settings",
+          "Multi-tenant cloud SaaS architecture"
+        ],
+        tech: ["Flutter", "Node.js", "Express.js", "MySQL", "REST API", "Multi-Tenant SaaS"],
+        links: [
+          { label: "Visit Website ↗", url: "https://wangpos.in/", cls: "btn-wang" },
+          { label: "Google Play", url: "https://play.google.com/store/search?q=WANG+POS&c=apps", cls: "btn-secondary" },
+          { label: "Support Email", url: "mailto:wang.pos.support@gmail.com", cls: "btn-secondary" }
+        ],
+        previewIndices: [0, 2, 3], // Left: Waiter Home, Center: Owner Sales Analytics, Right: Owner Dashboard
+        screenshots: [
+          { src: "img/wang-1-waiter-home.jpg", label: "Waiter Panel · Home POS" },
+          { src: "img/wang-2-waiter-tables.jpg", label: "Waiter Panel · Live Tables" },
+          { src: "img/wang-3-owner-sales.jpg", label: "Owner Panel · Sales Analytics" },
+          { src: "img/wang-4-owner-home.jpg", label: "Owner Panel · Dashboard" },
+          { src: "img/wang-5-owner-orders.jpg", label: "Owner Panel · Orders & Billing" },
+          { src: "img/wang-6-owner-menu.jpg", label: "Owner Panel · Menu & Prices" },
+          { src: "img/wang-7-owner-hub.jpg", label: "Owner Panel · Management Hub" }
         ]
       },
 
@@ -2625,8 +2742,8 @@
       }
     };
 
-    /* Render 3-phone real screenshot showcases for VMT & Khedut Mitra */
-    ["vmt", "khedut"].forEach(key => {
+    /* Render 3-phone real screenshot showcases for VMT, Khedut Mitra & WANG POS */
+    ["vmt", "khedut", "wang"].forEach(key => {
       const proj = allProjects[key];
       const container = document.getElementById(`visual-${key}`);
       if (!container || !proj) return;
