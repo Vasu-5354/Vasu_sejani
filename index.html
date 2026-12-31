@@ -1664,6 +1664,13 @@
       border-radius: var(--r-lg);
       border: 1px solid var(--border);
       background: var(--bg-subtle);
+      scroll-margin-top: 92px;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .brief-form.highlight {
+      border-color: rgba(16, 185, 129, 0.72);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16), 0 18px 46px rgba(16, 185, 129, 0.12);
     }
 
     .brief-form h3 {
@@ -2532,7 +2539,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="Vasu_Sejani_Resume.pdf?v=2" download="Vasu_Sejani_Resume.pdf" class="btn btn-outline btn-sm">
+        <a href="Vasu_Sejani_Resume.pdf?v=3" download="Vasu_Sejani_Resume.pdf" class="btn btn-outline btn-sm">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
             stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -2560,7 +2567,7 @@
     <a href="#process">How I Work</a>
     <a href="#stack">Tech Stack</a>
     <a href="#about">About Me</a>
-    <a href="Vasu_Sejani_Resume.pdf?v=2" download="Vasu_Sejani_Resume.pdf"
+    <a href="Vasu_Sejani_Resume.pdf?v=3" download="Vasu_Sejani_Resume.pdf"
       style="color:var(--emerald-soft); font-weight:600;">Download Resume (PDF) ↓</a>
     <a href="#contact">Hire Me →</a>
   </div>
@@ -2585,7 +2592,7 @@
         </p>
 
         <div class="hero-cta">
-          <a href="#contact" class="btn btn-emerald">
+          <a href="#briefForm" class="btn btn-emerald" data-start-project>
             Start a Project
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"
               stroke-linejoin="round">
@@ -2594,7 +2601,7 @@
             </svg>
           </a>
           <a href="#work" class="btn btn-outline">View 7 Projects</a>
-          <a href="Vasu_Sejani_Resume.pdf?v=2" download="Vasu_Sejani_Resume.pdf" class="btn btn-ghost btn-resume">
+          <a href="Vasu_Sejani_Resume.pdf?v=3" download="Vasu_Sejani_Resume.pdf" class="btn btn-ghost btn-resume">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -3260,7 +3267,7 @@
             </p>
 
             <div class="direct-list">
-              <a href="Vasu_Sejani_Resume.pdf?v=2" download="Vasu_Sejani_Resume.pdf" class="direct-row"
+              <a href="Vasu_Sejani_Resume.pdf?v=3" download="Vasu_Sejani_Resume.pdf" class="direct-row"
                 style="border-color:rgba(16,185,129,0.35); background:rgba(16,185,129,0.08);">
                 <span class="k">Resume </span>
                 <span class="v" style="color:var(--emerald-soft);">Download PDF ↓</span>
@@ -3699,7 +3706,7 @@
       if (p.links.length) {
         act.innerHTML = p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn ${l.cls} btn-sm">${l.label}</a>`).join("");
       } else {
-        act.innerHTML = `<button type="button" class="btn btn-white btn-sm" id="mFullBtn">Open Gallery</button><a href="#contact" class="btn btn-emerald btn-sm" onclick="closeProjectModal()">Request Similar Build</a>`;
+        act.innerHTML = `<button type="button" class="btn btn-white btn-sm" id="mFullBtn">Open Gallery</button><a href="#briefForm" class="btn btn-emerald btn-sm" data-start-project onclick="closeProjectModal()">Request Similar Build</a>`;
         document.getElementById("mFullBtn").addEventListener("click", () => openLightbox(p.title, srcs, 0, labels));
       }
 
@@ -3787,14 +3794,87 @@
       catch { showToast(email); }
     });
 
+    /* Smooth, reliable scroll for Start a Project & in-page links (handles repeated clicks & layout shifts) */
+    const briefForm = document.getElementById("briefForm");
+    const contactShell = document.querySelector("#contact .contact-shell");
+    let briefHighlightTimer = null;
+
+    function scrollToBrief(shouldFocus = true) {
+      document.querySelectorAll(".reveal:not(.in-view)").forEach(el => el.classList.add("in-view"));
+      document.body.style.overflow = "";
+      const target = (window.innerWidth <= 900 && briefForm) ? briefForm : (document.getElementById("contact") || briefForm);
+      if (!target) return;
+
+      const getTargetY = () => {
+        const navOffset = (nav ? nav.getBoundingClientRect().height : 70) + 18;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        return Math.min(maxScroll, Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset));
+      };
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const startY = window.scrollY;
+      const endY = getTargetY();
+
+      const finish = () => {
+        window.scrollTo({ top: getTargetY(), behavior: "instant" });
+        if (location.hash !== "#contact") history.replaceState(null, "", "#contact");
+        if (briefForm) {
+          briefForm.classList.remove("highlight");
+          void briefForm.offsetWidth;
+          briefForm.classList.add("highlight");
+          clearTimeout(briefHighlightTimer);
+          briefHighlightTimer = setTimeout(() => briefForm.classList.remove("highlight"), 2200);
+        }
+        if (shouldFocus) {
+          const nameInput = document.getElementById("clientName");
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }
+      };
+
+      if (prefersReduced || Math.abs(endY - startY) < 4) {
+        finish();
+        return;
+      }
+
+      const duration = 650;
+      const startTime = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const currentTarget = getTargetY();
+        window.scrollTo({ top: startY + (currentTarget - startY) * eased, behavior: "instant" });
+        if (t < 1) requestAnimationFrame(tick);
+        else finish();
+      };
+      requestAnimationFrame(tick);
+    }
+
+    document.addEventListener("click", e => {
+      const link = e.target.closest('a[href="#briefForm"], a[href="#contact"]');
+      if (!link) return;
+      e.preventDefault();
+      if (drawer.classList.contains("open")) closeDrawer();
+      if (modal.classList.contains("active")) closeProjectModal();
+      const focusForm = link.hasAttribute("data-start-project") || link.getAttribute("href") === "#briefForm";
+      scrollToBrief(focusForm);
+    });
+
     /* Quick Project Brief → WhatsApp */
-    document.getElementById("briefForm").addEventListener("submit", e => {
+    briefForm.addEventListener("submit", e => {
       e.preventDefault();
       const name = document.getElementById("clientName").value.trim();
       const type = document.getElementById("projectType").value;
       const details = document.getElementById("projectDetails").value.trim();
+      if (!name || !details) {
+        showToast("Please enter your name and project details.");
+        return;
+      }
       const msg = `Hi Vasu, I'm ${name}. I'd like to discuss a ${type} project.\n\nDetails: ${details}`;
-      window.open(`https://wa.me/916355961050?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      const waUrl = `https://wa.me/916355961050?text=${encodeURIComponent(msg)}`;
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = waUrl;
+      }
       showToast("Opening WhatsApp with your brief...");
     });
   </script>
